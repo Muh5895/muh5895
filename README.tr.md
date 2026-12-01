@@ -205,7 +205,7 @@ Ben **Muhammed Erbay**, 2025 yılında kurulan **[Fun Teknoloji](https://funtekn
 | :--- | :--- | :--- |
 | **Web Uygulamaları** | FunID, QuakeSafe, FunApi, Fun Teknoloji Web Sitesi | `React 19`, `Next.js`, `TanStack Start / Router / Query`, `Tailwind CSS`, `Framer Motion`, `Vite` |
 | **Android Mobil** | FunID Mobile, QuakeSafe Mobile | `Kotlin`, `Jetpack Compose`, `Kotlin Serialization`, `Material 3` |
-| **Windows Masaüstü** | FunID PC (`FunID.exe`) | `Kotlin`, `Compose Desktop`, `Material 3`, `OkHttp`, `JNA` |
+| **Windows Masaüstü** | FunID PC | `Kotlin`, `Compose Desktop`, `Material 3`, `OkHttp`, `JNA` |
 | **Backend & Bulut** | FunID Servisleri, FunApi, FunBot | `Node.js`, `Express`, `Better Auth`, `Supabase`, `PostgreSQL`, `Discord.js` |
 
 </details>
