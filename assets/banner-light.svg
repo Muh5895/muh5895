@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="900" height="240" role="img" aria-label="Muhammed Erbay - Fun Teknoloji">
+  <defs>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F4F4F5" />
+    </linearGradient>
+    <linearGradient id="topEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0" />
+      <stop offset="50%" stop-color="#09090B" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="dotGrid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#09090B" fill-opacity="0.06" />
+    </pattern>
+    <clipPath id="clip">
+      <rect x="2" y="2" width="896" height="236" rx="24" />
+    </clipPath>
+  </defs>
+  <style>
+    .title { font-family: 'DM Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 800; font-size: 35px; fill: #09090B; letter-spacing: -0.7px; }
+    .sub { font-family: 'DM Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; font-size: 16px; fill: #09090B; opacity: 0.92; }
+    .desc { font-family: 'DM Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; font-size: 13.5px; fill: #52525B; }
+    .badge { font-family: 'DM Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 700; font-size: 10.5px; fill: #09090B; letter-spacing: 0.8px; }
+    .pill { font-family: 'DM Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; font-size: 11.5px; fill: #09090B; }
+    .cHdr { font-family: Consolas, 'Courier New', monospace; font-size: 11px; fill: #71717A; }
+    .cKey { font-family: Consolas, 'Courier New', monospace; font-size: 12px; fill: #52525B; }
+    .cStr { font-family: Consolas, 'Courier New', monospace; font-size: 12px; fill: #09090B; font-weight: 600; }
+    .cPun { font-family: Consolas, 'Courier New', monospace; font-size: 12px; fill: #71717A; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.82); } }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulseDot 2.4s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#clip)">
+    <rect x="2" y="2" width="896" height="236" rx="24" fill="url(#cardGrad)" />
+    <rect x="2" y="2" width="896" height="236" rx="24" fill="url(#dotGrid)" />
+    <rect x="160" y="2" width="580" height="1.5" fill="url(#topEdge)" />
+  </g>
+  <rect x="2" y="2" width="896" height="236" rx="24" fill="none" stroke="#09090B" stroke-opacity="0.14" stroke-width="1.2" />
+
+  <g transform="translate(40, 34)">
+    <rect x="0" y="0" width="252" height="26" rx="13" fill="#F4F4F5" stroke="#09090B" stroke-opacity="0.12" stroke-width="1" />
+    <circle class="pulse" cx="15" cy="13" r="4" fill="#16A34A" />
+    <text x="27" y="17" class="badge">FOUNDER &amp; CEO @ FUN TEKNOLOJİ</text>
+  </g>
+
+  <text x="40" y="102" class="title">Muhammed Erbay</text>
+  <text x="40" y="130" class="sub">Web, Android &amp; Desktop Developer</text>
+  <text x="40" y="156" class="desc">Building identity, public safety, developer APIs &amp; AI products.</text>
+
+  <g transform="translate(40, 178)">
+    <rect x="0" y="0" width="66" height="26" rx="10" fill="#F4F4F5" stroke="#09090B" stroke-opacity="0.12" />
+    <text x="33" y="17" text-anchor="middle" class="pill">FunID</text>
+
+    <rect x="76" y="0" width="90" height="26" rx="10" fill="#F4F4F5" stroke="#09090B" stroke-opacity="0.12" />
+    <text x="121" y="17" text-anchor="middle" class="pill">QuakeSafe</text>
+
+    <rect x="176" y="0" width="70" height="26" rx="10" fill="#F4F4F5" stroke="#09090B" stroke-opacity="0.12" />
+    <text x="211" y="17" text-anchor="middle" class="pill">FunApi</text>
+
+    <rect x="256" y="0" width="62" height="26" rx="10" fill="#F4F4F5" stroke="#09090B" stroke-opacity="0.12" />
+    <text x="287" y="17" text-anchor="middle" class="pill">Nexy</text>
+  </g>
+
+  <g transform="translate(540, 32)">
+    <rect x="0" y="0" width="320" height="176" rx="18" fill="#FAFAFA" stroke="#09090B" stroke-opacity="0.14" stroke-width="1.2" />
+    <line x1="0" y1="32" x2="320" y2="32" stroke="#E4E4E7" stroke-width="1" />
+    <circle cx="18" cy="16" r="4" fill="#09090B" />
+    <circle cx="32" cy="16" r="4" fill="#71717A" />
+    <circle cx="46" cy="16" r="4" fill="#D4D4D8" />
+    <text x="108" y="20" class="cHdr">fun.workspace.ts</text>
+
+    <text x="18" y="56" class="cPun">const <tspan class="cStr">profile</tspan> = {</text>
+    <text x="32" y="78" class="cKey">org<tspan class="cPun">: </tspan><tspan class="cStr">"Fun Teknoloji"</tspan><tspan class="cPun">,</tspan></text>
+    <text x="32" y="100" class="cKey">role<tspan class="cPun">: </tspan><tspan class="cStr">"Founder &amp; Full-Stack"</tspan><tspan class="cPun">,</tspan></text>
+    <text x="32" y="122" class="cKey">web<tspan class="cPun">: </tspan><tspan class="cStr">["TS", "React", "Next"]</tspan><tspan class="cPun">,</tspan></text>
+    <text x="32" y="144" class="cKey">apps<tspan class="cPun">: </tspan><tspan class="cStr">["Kotlin", "Compose"]</tspan></text>
+    <text x="18" y="164" class="cPun">};</text>
+  </g>
+</svg>
