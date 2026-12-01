@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="900" height="240" role="img" aria-label="Muhammed Erbay - Founder and CEO at Fun Teknoloji">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1016" />
+      <stop offset="55%" stop-color="#101822" />
+      <stop offset="100%" stop-color="#0d151d" />
+    </linearGradient>
+    <radialGradient id="mintGlow" cx="80%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#b2f6e3" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#10b981" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0b1016" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b2f6e3" stop-opacity="0" />
+      <stop offset="50%" stop-color="#b2f6e3" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="dotGrid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#b2f6e3" fill-opacity="0.08" />
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="2" y="2" width="896" height="236" rx="18" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .title {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      fill: #f8fafc;
+      letter-spacing: -0.6px;
+    }
+    .subtitle {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      fill: #b2f6e3;
+    }
+    .desc {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 400;
+      font-size: 13.5px;
+      fill: #94a3b8;
+    }
+    .badgeText {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      fill: #b2f6e3;
+      letter-spacing: 0.9px;
+    }
+    .pillText {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 600;
+      font-size: 11.5px;
+      fill: #e2e8f0;
+    }
+    .codeHeader {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 11px;
+      fill: #64748b;
+    }
+    .codeKey {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 12px;
+      fill: #7dd3fc;
+    }
+    .codeStr {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 12px;
+      fill: #b2f6e3;
+    }
+    .codePunct {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 12px;
+      fill: #94a3b8;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    @keyframes shimmer {
+      0% { opacity: 0.35; }
+      50% { opacity: 0.95; }
+      100% { opacity: 0.35; }
+    }
+    .pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseDot 2.4s ease-in-out infinite;
+    }
+    .shimmer {
+      animation: shimmer 4s ease-in-out infinite;
+    }
+  </style>
+
+  <!-- Main Card -->
+  <g clip-path="url(#cardClip)">
+    <rect x="2" y="2" width="896" height="236" rx="18" fill="url(#bgGrad)" />
+    <rect x="2" y="2" width="896" height="236" rx="18" fill="url(#dotGrid)" />
+    <rect x="2" y="2" width="896" height="236" rx="18" fill="url(#mintGlow)" />
+    <rect class="shimmer" x="140" y="2" width="620" height="2" fill="url(#accentLine)" />
+  </g>
+  <rect x="2" y="2" width="896" height="236" rx="18" fill="none" stroke="#b2f6e3" stroke-opacity="0.22" stroke-width="1.5" />
+
+  <!-- Top Status Pill -->
+  <g transform="translate(40, 34)">
+    <rect x="0" y="0" width="248" height="26" rx="13" fill="#b2f6e3" fill-opacity="0.09" stroke="#b2f6e3" stroke-opacity="0.32" stroke-width="1" />
+    <circle class="pulse" cx="16" cy="13" r="4" fill="#b2f6e3" />
+    <text x="28" y="17" class="badgeText">FOUNDER &amp; CEO @ FUN TEKNOLOJİ</text>
+  </g>
+
+  <!-- Hero Text -->
+  <text x="40" y="104" class="title">Muhammed Erbay</text>
+  <text x="40" y="132" class="subtitle">Web, Android &amp; Desktop Developer</text>
+  <text x="40" y="158" class="desc">Shipping clean, fast, real-world software across identity, safety, APIs &amp; AI.</text>
+
+  <!-- Ecosystem Pills -->
+  <g transform="translate(40, 178)">
+    <rect x="0" y="0" width="70" height="26" rx="8" fill="#131e2b" stroke="#b2f6e3" stroke-opacity="0.28" />
+    <circle cx="13" cy="13" r="3" fill="#b2f6e3" />
+    <text x="23" y="17" class="pillText">FunID</text>
+
+    <rect x="80" y="0" width="96" height="26" rx="8" fill="#131e2b" stroke="#b2f6e3" stroke-opacity="0.28" />
+    <circle cx="93" cy="13" r="3" fill="#34d399" />
+    <text x="103" y="17" class="pillText">QuakeSafe</text>
+
+    <rect x="186" y="0" width="76" height="26" rx="8" fill="#131e2b" stroke="#b2f6e3" stroke-opacity="0.28" />
+    <circle cx="199" cy="13" r="3" fill="#38bdf8" />
+    <text x="209" y="17" class="pillText">FunApi</text>
+
+    <rect x="272" y="0" width="66" height="26" rx="8" fill="#131e2b" stroke="#b2f6e3" stroke-opacity="0.28" />
+    <circle cx="285" cy="13" r="3" fill="#a78bfa" />
+    <text x="295" y="17" class="pillText">Nexy</text>
+  </g>
+
+  <!-- Right Code Card -->
+  <g transform="translate(540, 32)">
+    <rect x="0" y="0" width="320" height="176" rx="14" fill="#090e14" fill-opacity="0.92" stroke="#b2f6e3" stroke-opacity="0.2" stroke-width="1.2" />
+    <!-- Window Header -->
+    <line x1="0" y1="30" x2="320" y2="30" stroke="#1e293b" stroke-width="1" />
+    <circle cx="18" cy="15" r="4.5" fill="#f87171" fill-opacity="0.85" />
+    <circle cx="33" cy="15" r="4.5" fill="#fbbf24" fill-opacity="0.85" />
+    <circle cx="48" cy="15" r="4.5" fill="#b2f6e3" fill-opacity="0.9" />
+    <text x="112" y="19" class="codeHeader">muhammed.config.ts</text>
+
+    <!-- Code Lines -->
+    <text x="18" y="54" class="codePunct">const <tspan class="codeKey">builder</tspan> = {</text>
+    <text x="32" y="76" class="codeKey">org<tspan class="codePunct">: </tspan><tspan class="codeStr">"Fun Teknoloji"</tspan><tspan class="codePunct">,</tspan></text>
+    <text x="32" y="98" class="codeKey">web<tspan class="codePunct">: </tspan><tspan class="codeStr">["TS", "React", "TanStack"]</tspan><tspan class="codePunct">,</tspan></text>
+    <text x="32" y="120" class="codeKey">apps<tspan class="codePunct">: </tspan><tspan class="codeStr">["Kotlin", "Compose"]</tspan><tspan class="codePunct">,</tspan></text>
+    <text x="32" y="142" class="codeKey">cloud<tspan class="codePunct">: </tspan><tspan class="codeStr">["Node.js", "Supabase"]</tspan></text>
+    <text x="18" y="162" class="codePunct">};</text>
+  </g>
+</svg>
