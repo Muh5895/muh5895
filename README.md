@@ -205,7 +205,7 @@ I'm **Muhammed Erbay**, Founder & CEO at **[Fun Teknoloji](https://funteknoloji.
 | :--- | :--- | :--- |
 | **Web Apps** | FunID, QuakeSafe, FunApi, Fun Teknoloji Website | `React 19`, `Next.js`, `TanStack Start / Router / Query`, `Tailwind CSS`, `Framer Motion`, `Vite` |
 | **Android Mobile** | FunID Mobile, QuakeSafe Mobile | `Kotlin`, `Jetpack Compose`, `Kotlin Serialization`, `Material 3` |
-| **Windows Desktop** | FunID PC (`FunID.exe`) | `Kotlin`, `Compose Desktop`, `Material 3`, `OkHttp`, `JNA` |
+| **Windows Desktop** | FunID PC | `Kotlin`, `Compose Desktop`, `Material 3`, `OkHttp`, `JNA` |
 | **Backend & Cloud** | FunID Services, FunApi, FunBot | `Node.js`, `Express`, `Better Auth`, `Supabase`, `PostgreSQL`, `Discord.js` |
 
 </details>
