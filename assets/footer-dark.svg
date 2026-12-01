@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 84" width="900" height="84" role="img" aria-label="Fun Teknoloji Footer">
+  <defs>
+    <linearGradient id="fGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0E0E10" />
+      <stop offset="50%" stop-color="#141418" />
+      <stop offset="100%" stop-color="#0E0E10" />
+    </linearGradient>
+    <linearGradient id="fEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <style>
+    .ft { font-family: 'DM Sans', 'Segoe UI', -apple-system, sans-serif; font-weight: 700; font-size: 14px; fill: #FAFAFA; letter-spacing: 0.2px; }
+    .fs { font-family: 'DM Sans', 'Segoe UI', -apple-system, sans-serif; font-weight: 400; font-size: 12px; fill: #A1A1AA; }
+  </style>
+  <rect x="2" y="2" width="896" height="80" rx="20" fill="url(#fGrad)" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="1.2" />
+  <rect x="180" y="2" width="540" height="1.5" fill="url(#fEdge)" />
+  <text x="450" y="37" text-anchor="middle" class="ft">Muhammed Erbay  •  Fun Teknoloji</text>
+  <text x="450" y="59" text-anchor="middle" class="fs">Building clean, fast &amp; resilient systems across Web, Android, Desktop &amp; Cloud APIs.</text>
+</svg>
