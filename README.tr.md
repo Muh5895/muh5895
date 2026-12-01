@@ -10,7 +10,7 @@
   </a>
 </p>
 
-<!-- Adaptif Obsidian Monokrom Hero Banner -->
+<!-- Adaptif Obsidian Monokrom Hero Banner (DM Sans) -->
 <a href="https://funteknoloji.com" target="_blank">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-tr-dark.svg" />
@@ -21,12 +21,12 @@
 
 <br /><br />
 
-<!-- Adaptif Yazı Animasyonu -->
+<!-- Adaptif Yazı Animasyonu (DM Sans) -->
 <a href="https://muhammederbay.funteknoloji.com/" target="_blank">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=17&duration=2800&pause=1000&color=A1A1AA&center=true&vCenter=true&width=680&lines=Kurucu+%26+CEO+%40+Fun+Teknoloji;Web%2C+Android+ve+Windows+Masa%C3%BCst%C3%BC+Geli%C5%9Ftirici;FunID%2C+QuakeSafe%2C+FunApi+%26+Nexy+Ekosistemi;TypeScript+%E2%80%A2+React+%E2%80%A2+Kotlin+%E2%80%A2+Jetpack+Compose+%E2%80%A2+Supabase" />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=17&duration=2800&pause=1000&color=52525B&center=true&vCenter=true&width=680&lines=Kurucu+%26+CEO+%40+Fun+Teknoloji;Web%2C+Android+ve+Windows+Masa%C3%BCst%C3%BC+Geli%C5%9Ftirici;FunID%2C+QuakeSafe%2C+FunApi+%26+Nexy+Ekosistemi;TypeScript+%E2%80%A2+React+%E2%80%A2+Kotlin+%E2%80%A2+Jetpack+Compose+%E2%80%A2+Supabase" />
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=17&duration=2800&pause=1000&color=A1A1AA&center=true&vCenter=true&width=680&lines=Kurucu+%26+CEO+%40+Fun+Teknoloji;Web%2C+Android+ve+Windows+Masa%C3%BCst%C3%BC+Geli%C5%9Ftirici;FunID%2C+QuakeSafe%2C+FunApi+%26+Nexy+Ekosistemi;TypeScript+%E2%80%A2+React+%E2%80%A2+Kotlin+%E2%80%A2+Jetpack+Compose+%E2%80%A2+Supabase" alt="Typing SVG" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=DM+Sans&weight=600&size=18&duration=2800&pause=1000&color=A1A1AA&center=true&vCenter=true&width=680&lines=Kurucu+%26+CEO+%40+Fun+Teknoloji;Web%2C+Android+ve+Windows+Masa%C3%BCst%C3%BC+Geli%C5%9Ftirici;FunID%2C+QuakeSafe%2C+FunApi+%26+Nexy+Ekosistemi;TypeScript+%E2%80%A2+React+%E2%80%A2+Kotlin+%E2%80%A2+Jetpack+Compose+%E2%80%A2+Supabase" />
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=DM+Sans&weight=600&size=18&duration=2800&pause=1000&color=52525B&center=true&vCenter=true&width=680&lines=Kurucu+%26+CEO+%40+Fun+Teknoloji;Web%2C+Android+ve+Windows+Masa%C3%BCst%C3%BC+Geli%C5%9Ftirici;FunID%2C+QuakeSafe%2C+FunApi+%26+Nexy+Ekosistemi;TypeScript+%E2%80%A2+React+%E2%80%A2+Kotlin+%E2%80%A2+Jetpack+Compose+%E2%80%A2+Supabase" />
+    <img src="https://readme-typing-svg.demolab.com?font=DM+Sans&weight=600&size=18&duration=2800&pause=1000&color=A1A1AA&center=true&vCenter=true&width=680&lines=Kurucu+%26+CEO+%40+Fun+Teknoloji;Web%2C+Android+ve+Windows+Masa%C3%BCst%C3%BC+Geli%C5%9Ftirici;FunID%2C+QuakeSafe%2C+FunApi+%26+Nexy+Ekosistemi;TypeScript+%E2%80%A2+React+%E2%80%A2+Kotlin+%E2%80%A2+Jetpack+Compose+%E2%80%A2+Supabase" alt="Typing SVG" />
   </picture>
 </a>
 
@@ -41,16 +41,16 @@
     <img src="https://img.shields.io/badge/Fun_Teknoloji-18181B?style=for-the-badge&logo=rocket&logoColor=FAFAFA" alt="Fun Teknoloji" />
   </a>
   <a href="https://www.linkedin.com/in/muh-erbay" target="_blank">
-    <img src="https://img.shields.io/badge/in_%7C_LinkedIn-18181B?style=for-the-badge" alt="LinkedIn" />
+    <img src="https://img.shields.io/badge/LinkedIn-18181B?style=for-the-badge" alt="LinkedIn" />
   </a>
   <a href="https://x.com/Muh5895" target="_blank">
-    <img src="https://img.shields.io/badge/%40Muh5895-18181B?style=for-the-badge&logo=x&logoColor=FAFAFA" alt="X" />
+    <img src="https://img.shields.io/badge/X-18181B?style=for-the-badge&logo=x&logoColor=FAFAFA" alt="X" />
   </a>
   <a href="https://discord.com/invite/f8K8FuZRTX" target="_blank">
     <img src="https://img.shields.io/badge/Discord-18181B?style=for-the-badge&logo=discord&logoColor=FAFAFA" alt="Discord" />
   </a>
-  <a href="mailto:support@funteknoloji.com">
-    <img src="https://img.shields.io/badge/%C4%B0leti%C5%9Fim-18181B?style=for-the-badge&logo=gmail&logoColor=FAFAFA" alt="İletişim" />
+  <a href="mailto:muhammed@funteknoloji.com">
+    <img src="https://img.shields.io/badge/E--posta-18181B?style=for-the-badge&logo=gmail&logoColor=FAFAFA" alt="E-posta" />
   </a>
 </p>
 
@@ -153,18 +153,16 @@ Ben **Muhammed Erbay**, 2025 yılında kurulan **[Fun Teknoloji](https://funtekn
         <a href="https://funteknoloji.com/nexy" target="_blank">
           <img src="https://img.shields.io/badge/Nexy%27yi_Ke%C5%9Ffet-F4F4F5?style=for-the-badge&logo=rocket&logoColor=09090B" alt="Nexy'yi Keşfet" />
         </a>
-        <a href="https://waitlist.funteknoloji.com" target="_blank">
-          <img src="https://img.shields.io/badge/Bekleme_Listesi-18181B?style=for-the-badge&logo=vercel&logoColor=FAFAFA" alt="Bekleme Listesi" />
-        </a>
+        <img src="https://img.shields.io/badge/Yak%C4%B1nda-18181B?style=for-the-badge" alt="Yakında" />
       </p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>🌐 Fun Teknoloji Portalı</h3>
-      <p>Türkçe / İngilizce dil desteği, dokümantasyon merkezi ve birleşik ürün tasarım dili sunan resmi Fun Teknoloji web platformu.</p>
+      <h3>🌐 Fun Teknoloji Web Sitesi</h3>
+      <p>Fun Teknoloji'yi, ürünlerimizi, dokümantasyon merkezini ve tasarım dilimizi Türkçe / İngilizce olarak tanıtan resmi web sitemiz.</p>
       <p>
-        <code>HTML5</code> <code>CSS3</code> <code>JavaScript</code> <code>Vercel</code> <code>Supabase</code>
+        <code>HTML5</code> <code>CSS3</code> <code>JavaScript</code> <code>Supabase</code>
       </p>
       <p>
         <a href="https://funteknoloji.com" target="_blank">
@@ -183,7 +181,7 @@ Ben **Muhammed Erbay**, 2025 yılında kurulan **[Fun Teknoloji](https://funtekn
       </p>
       <p>
         <a href="https://discord.com/invite/f8K8FuZRTX" target="_blank">
-          <img src="https://img.shields.io/badge/Discord%27a_Kat%C4%B1l-F4F4F5?style=for-the-badge&logo=discord&logoColor=09090B" alt="Discord'a Katıl" />
+          <img src="https://img.shields.io/badge/Discord-F4F4F5?style=for-the-badge&logo=discord&logoColor=09090B" alt="Discord" />
         </a>
         <a href="https://funteknoloji.com/projeler" target="_blank">
           <img src="https://img.shields.io/badge/T%C3%BCm_Projeler-18181B?style=for-the-badge&logo=lucide&logoColor=FAFAFA" alt="Tüm Projeler" />
@@ -205,10 +203,10 @@ Ben **Muhammed Erbay**, 2025 yılında kurulan **[Fun Teknoloji](https://funtekn
 
 | Platform | Ürünler | Kullanılan Teknolojiler |
 | :--- | :--- | :--- |
-| **Web Uygulamaları** | FunID, QuakeSafe, FunApi, Waitlist, Portal | `React 19`, `Next.js`, `TanStack Start / Router / Query`, `Tailwind CSS`, `Framer Motion`, `Vite` |
+| **Web Uygulamaları** | FunID, QuakeSafe, FunApi, Fun Teknoloji Web Sitesi | `React 19`, `Next.js`, `TanStack Start / Router / Query`, `Tailwind CSS`, `Framer Motion`, `Vite` |
 | **Android Mobil** | FunID Mobile, QuakeSafe Mobile | `Kotlin`, `Jetpack Compose`, `Kotlin Serialization`, `Material 3` |
 | **Windows Masaüstü** | FunID PC (`FunID.exe`) | `Kotlin`, `Compose Desktop`, `Material 3`, `OkHttp`, `JNA` |
-| **Backend & Bulut** | FunID Servisleri, FunApi, FunBot | `Node.js`, `Express`, `Better Auth`, `Supabase`, `PostgreSQL`, `Discord.js`, `Vercel` |
+| **Backend & Bulut** | FunID Servisleri, FunApi, FunBot | `Node.js`, `Express`, `Better Auth`, `Supabase`, `PostgreSQL`, `Discord.js` |
 
 </details>
 
@@ -220,9 +218,6 @@ Ben **Muhammed Erbay**, 2025 yılında kurulan **[Fun Teknoloji](https://funtekn
   <a href="https://funteknoloji.com" target="_blank">
     <img src="https://img.shields.io/badge/Web_Sitesi-F4F4F5?style=for-the-badge&logo=googlechrome&logoColor=09090B" alt="Web Sitesi" />
   </a>
-  <a href="https://waitlist.funteknoloji.com" target="_blank">
-    <img src="https://img.shields.io/badge/Bekleme_Listesi-18181B?style=for-the-badge&logo=vercel&logoColor=FAFAFA" alt="Bekleme Listesi" />
-  </a>
   <a href="https://www.instagram.com/funteknoloji" target="_blank">
     <img src="https://img.shields.io/badge/Instagram-18181B?style=for-the-badge&logo=instagram&logoColor=FAFAFA" alt="Instagram" />
   </a>
@@ -230,13 +225,13 @@ Ben **Muhammed Erbay**, 2025 yılında kurulan **[Fun Teknoloji](https://funtekn
     <img src="https://img.shields.io/badge/YouTube-18181B?style=for-the-badge&logo=youtube&logoColor=FAFAFA" alt="YouTube" />
   </a>
   <a href="https://x.com/funteknoloji_" target="_blank">
-    <img src="https://img.shields.io/badge/X_%40funteknoloji__-18181B?style=for-the-badge&logo=x&logoColor=FAFAFA" alt="Fun Teknoloji X" />
+    <img src="https://img.shields.io/badge/X-18181B?style=for-the-badge&logo=x&logoColor=FAFAFA" alt="X" />
   </a>
   <a href="https://www.linkedin.com/company/fun-teknoloji" target="_blank">
-    <img src="https://img.shields.io/badge/in_%7C_Fun_Teknoloji-18181B?style=for-the-badge" alt="Fun Teknoloji LinkedIn" />
+    <img src="https://img.shields.io/badge/LinkedIn-18181B?style=for-the-badge" alt="LinkedIn" />
   </a>
   <a href="https://discord.com/invite/f8K8FuZRTX" target="_blank">
-    <img src="https://img.shields.io/badge/Discord-18181B?style=for-the-badge&logo=discord&logoColor=FAFAFA" alt="Discord Sunucusu" />
+    <img src="https://img.shields.io/badge/Discord-18181B?style=for-the-badge&logo=discord&logoColor=FAFAFA" alt="Discord" />
   </a>
 </p>
 
@@ -281,7 +276,6 @@ Ben **Muhammed Erbay**, 2025 yılında kurulan **[Fun Teknoloji](https://funtekn
   <img src="https://img.shields.io/badge/Supabase-18181B?style=for-the-badge&logo=supabase&logoColor=FAFAFA" alt="Supabase" />
   <img src="https://img.shields.io/badge/Better_Auth-18181B?style=for-the-badge&logo=betterauth&logoColor=FAFAFA" alt="Better Auth" />
   <img src="https://img.shields.io/badge/Discord.js-18181B?style=for-the-badge&logo=discorddotjs&logoColor=FAFAFA" alt="Discord.js" />
-  <img src="https://img.shields.io/badge/Vercel-18181B?style=for-the-badge&logo=vercel&logoColor=FAFAFA" alt="Vercel" />
   <img src="https://img.shields.io/badge/Git-18181B?style=for-the-badge&logo=git&logoColor=FAFAFA" alt="Git" />
 </p>
 
@@ -296,20 +290,20 @@ Ben **Muhammed Erbay**, 2025 yılında kurulan **[Fun Teknoloji](https://funtekn
 ## 🤝 İletişim & Bağlantılar
 
 <p>
+  <a href="mailto:muhammed@funteknoloji.com">
+    <img src="https://img.shields.io/badge/muhammed%40funteknoloji.com-F4F4F5?style=for-the-badge&logo=gmail&logoColor=09090B" alt="muhammed@funteknoloji.com" />
+  </a>
   <a href="https://muhammederbay.funteknoloji.com/" target="_blank">
-    <img src="https://img.shields.io/badge/Ki%C5%9Fisel_Web_Sitesi-F4F4F5?style=for-the-badge&logo=googlechrome&logoColor=09090B" alt="Kişisel Web Sitesi" />
+    <img src="https://img.shields.io/badge/Web_Sitesi-18181B?style=for-the-badge&logo=googlechrome&logoColor=FAFAFA" alt="Web Sitesi" />
   </a>
   <a href="https://www.linkedin.com/in/muh-erbay" target="_blank">
-    <img src="https://img.shields.io/badge/in_%7C_LinkedIn-18181B?style=for-the-badge" alt="LinkedIn" />
+    <img src="https://img.shields.io/badge/LinkedIn-18181B?style=for-the-badge" alt="LinkedIn" />
   </a>
   <a href="https://x.com/Muh5895" target="_blank">
-    <img src="https://img.shields.io/badge/X_%40Muh5895-18181B?style=for-the-badge&logo=x&logoColor=FAFAFA" alt="X" />
+    <img src="https://img.shields.io/badge/X-18181B?style=for-the-badge&logo=x&logoColor=FAFAFA" alt="X" />
   </a>
   <a href="https://github.com/Muh5895" target="_blank">
     <img src="https://img.shields.io/badge/GitHub-18181B?style=for-the-badge&logo=github&logoColor=FAFAFA" alt="GitHub" />
-  </a>
-  <a href="mailto:support@funteknoloji.com">
-    <img src="https://img.shields.io/badge/E--posta_G%C3%B6nder-18181B?style=for-the-badge&logo=gmail&logoColor=FAFAFA" alt="E-posta" />
   </a>
 </p>
 
