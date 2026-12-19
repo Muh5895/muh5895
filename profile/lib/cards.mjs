@@ -280,7 +280,7 @@ export function renderAboutCard(config, pal, fontCss) {
 
 export function renderStackCard(config, pal, fontCss) {
   const width = 1280;
-  const tools = config.stack.slice(0, 16);
+  const tools = config.stack.slice(0, 24);
   const cols = 8;
   const tileW = 136;
   const tileH = 114;
@@ -294,9 +294,11 @@ export function renderStackCard(config, pal, fontCss) {
     .map((tool, idx) => {
       const r = Math.floor(idx / cols);
       const c = idx % cols;
-      const x = startX + c * (tileW + gap);
+      const itemsInRow = r === rowCount - 1 ? tools.length - r * cols : cols;
+      const rowOffset = ((cols - itemsInRow) * (tileW + gap)) / 2;
+      const x = startX + rowOffset + c * (tileW + gap);
       const y = startY + r * (tileH + gap);
-      const delay = (0.1 + idx * 0.065).toFixed(3);
+      const delay = (0.08 + idx * 0.05).toFixed(3);
       const accent = pal.squares[1 + (idx % 4)];
 
       return `
@@ -408,10 +410,7 @@ export function renderLanguagesCard(config, data, pal, fontCss) {
   const height = 340;
   const slices = allocateHundredSquares(data.languages);
 
-  const langSwatches =
-    pal.mode === 'dark'
-      ? ['#FF5A5E', '#E1141A', '#F59E0B', '#F08A80', '#9A1218', '#7A5E5A']
-      : ['#E1141A', '#9A0B10', '#D97706', '#F08A80', '#5A0D12', '#7A5E5A'];
+  const langSwatches = pal.langSwatches;
 
   const flatColors = [];
   slices.forEach((s, idx) => {
@@ -530,13 +529,13 @@ export function renderStreakCard(config, data, pal, fontCss) {
     },
     {
       title: 'CURRENT STREAK',
-      value: `${current.length} days`,
+      value: `${current.length} ${current.length === 1 ? 'day' : 'days'}`,
       sub: current.length ? `${formatShortDate(current.start)} – ${formatShortDate(current.end)}` : 'No active streak',
       highlight: false,
     },
     {
       title: 'LONGEST STREAK',
-      value: `${longest.length} days`,
+      value: `${longest.length} ${longest.length === 1 ? 'day' : 'days'}`,
       sub: longest.length ? `${formatShortDate(longest.start)} – ${formatShortDate(longest.end)}` : '—',
       highlight: true,
     },
@@ -680,9 +679,55 @@ export function renderProjectCard(project, index, pal, fontCss) {
   };
 }
 
+export function renderEcosystemCard(config, pal, fontCss) {
+  const width = 1280;
+  const rows = config.ecosystem || [];
+  const startY = 66;
+  const rowH = 52;
+  const gap = 12;
+  const height = startY + rows.length * rowH + Math.max(0, rows.length - 1) * gap + 28;
+
+  const rowsSvg = rows
+    .map((item, idx) => {
+      const y = startY + idx * (rowH + gap);
+      const delay = (0.12 + idx * 0.14).toFixed(2);
+      const accent = pal.squares[1 + (idx % 4)];
+      return `
+        <g transform="translate(40, ${y})">
+          <g class="fade" style="--d:${delay}s">
+            <rect width="1200" height="${rowH}" rx="10" fill="${pal.surface}" stroke="${pal.border}" stroke-width="1" />
+            <rect x="16" y="19" width="14" height="14" rx="3.5" fill="${accent}" />
+            <text x="42" y="31" font-size="13.5" font-weight="700" fill="${pal.text}">${escapeXml(item.platform)}</text>
+            <text x="230" y="31" font-size="13" font-weight="600" fill="${pal.text}">${escapeXml(item.products)}</text>
+            <text x="1182" y="31" font-size="12" text-anchor="end" fill="${pal.muted}">${escapeXml(item.stack)}</text>
+          </g>
+        </g>
+      `;
+    })
+    .join('');
+
+  const body = `
+    <text x="40" y="42" font-size="13" font-weight="700" fill="${pal.muted}">ECOSYSTEM // multi-platform architecture (Web • Android • Windows Desktop)</text>
+    ${rowsSvg}
+  `;
+
+  return {
+    name: 'ecosystem',
+    svg: wrapSvg({
+      width,
+      height,
+      title: 'Multi-Platform Architecture',
+      pal,
+      fontCss,
+      body,
+    }),
+  };
+}
+
 export function renderLinkCard(link, index, pal, fontCss) {
   const width = 300;
   const height = 96;
+  const handleSize = link.handle.length > 26 ? 8.6 : 10.5;
 
   const miniDots = [0, 1, 2, 3]
     .map((i) => {
@@ -698,7 +743,7 @@ export function renderLinkCard(link, index, pal, fontCss) {
       <rect x="18" y="22" width="50" height="50" rx="12" fill="${pal.surface}" stroke="${pal.border}" stroke-width="1.2" />
       ${renderIconSvg(link.icon, { x: 31, y: 35, size: 24, color: pal.text })}
       <text x="80" y="43" font-size="16" font-weight="700" fill="${pal.text}">${escapeXml(link.label)}</text>
-      <text x="80" y="64" font-size="10.5" fill="${pal.muted}">${escapeXml(link.handle)}</text>
+      <text x="80" y="64" font-size="${handleSize}" fill="${pal.muted}">${escapeXml(link.handle)}</text>
     </g>
     ${miniDots}
   `;

@@ -72,84 +72,84 @@
       }
     }
   ]]></style>
-  <rect x="1" y="1" width="1278" height="114" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="1.5" />
+  <rect x="1" y="1" width="1278" height="114" rx="16" fill="#0D0814" stroke="#2D1E45" stroke-width="1.5" />
   
-    <text class="fade" style="--d:0.1s" x="40" y="55" font-size="16" font-weight="700" fill="#FBF3EC">$ git push origin main</text>
+    <text class="fade" style="--d:0.1s" x="40" y="55" font-size="16" font-weight="700" fill="#F4EEFF">$ git push origin main</text>
     
-      <rect x="350" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:0.300s" x="350" y="41" width="16" height="16" rx="3.5" fill="#5A0D12" />
+      <rect x="350" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:0.300s" x="350" y="41" width="16" height="16" rx="3.5" fill="#371B58" />
     
-      <rect x="372" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:0.365s" x="372" y="41" width="16" height="16" rx="3.5" fill="#5A0D12" />
+      <rect x="372" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:0.365s" x="372" y="41" width="16" height="16" rx="3.5" fill="#371B58" />
     
-      <rect x="394" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:0.430s" x="394" y="41" width="16" height="16" rx="3.5" fill="#5A0D12" />
+      <rect x="394" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:0.430s" x="394" y="41" width="16" height="16" rx="3.5" fill="#371B58" />
     
-      <rect x="416" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:0.495s" x="416" y="41" width="16" height="16" rx="3.5" fill="#5A0D12" />
+      <rect x="416" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:0.495s" x="416" y="41" width="16" height="16" rx="3.5" fill="#371B58" />
     
-      <rect x="438" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:0.560s" x="438" y="41" width="16" height="16" rx="3.5" fill="#5A0D12" />
+      <rect x="438" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:0.560s" x="438" y="41" width="16" height="16" rx="3.5" fill="#371B58" />
     
-      <rect x="460" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:0.625s" x="460" y="41" width="16" height="16" rx="3.5" fill="#5A0D12" />
+      <rect x="460" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:0.625s" x="460" y="41" width="16" height="16" rx="3.5" fill="#371B58" />
     
-      <rect x="482" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:0.690s" x="482" y="41" width="16" height="16" rx="3.5" fill="#9A1218" />
+      <rect x="482" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:0.690s" x="482" y="41" width="16" height="16" rx="3.5" fill="#58298E" />
     
-      <rect x="504" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:0.755s" x="504" y="41" width="16" height="16" rx="3.5" fill="#9A1218" />
+      <rect x="504" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:0.755s" x="504" y="41" width="16" height="16" rx="3.5" fill="#58298E" />
     
-      <rect x="526" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:0.820s" x="526" y="41" width="16" height="16" rx="3.5" fill="#9A1218" />
+      <rect x="526" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:0.820s" x="526" y="41" width="16" height="16" rx="3.5" fill="#58298E" />
     
-      <rect x="548" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:0.885s" x="548" y="41" width="16" height="16" rx="3.5" fill="#9A1218" />
+      <rect x="548" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:0.885s" x="548" y="41" width="16" height="16" rx="3.5" fill="#58298E" />
     
-      <rect x="570" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:0.950s" x="570" y="41" width="16" height="16" rx="3.5" fill="#9A1218" />
+      <rect x="570" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:0.950s" x="570" y="41" width="16" height="16" rx="3.5" fill="#58298E" />
     
-      <rect x="592" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:1.015s" x="592" y="41" width="16" height="16" rx="3.5" fill="#9A1218" />
+      <rect x="592" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:1.015s" x="592" y="41" width="16" height="16" rx="3.5" fill="#58298E" />
     
-      <rect x="614" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:1.080s" x="614" y="41" width="16" height="16" rx="3.5" fill="#E1141A" />
+      <rect x="614" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:1.080s" x="614" y="41" width="16" height="16" rx="3.5" fill="#7C3AED" />
     
-      <rect x="636" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:1.145s" x="636" y="41" width="16" height="16" rx="3.5" fill="#E1141A" />
+      <rect x="636" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:1.145s" x="636" y="41" width="16" height="16" rx="3.5" fill="#7C3AED" />
     
-      <rect x="658" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:1.210s" x="658" y="41" width="16" height="16" rx="3.5" fill="#E1141A" />
+      <rect x="658" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:1.210s" x="658" y="41" width="16" height="16" rx="3.5" fill="#7C3AED" />
     
-      <rect x="680" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:1.275s" x="680" y="41" width="16" height="16" rx="3.5" fill="#E1141A" />
+      <rect x="680" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:1.275s" x="680" y="41" width="16" height="16" rx="3.5" fill="#7C3AED" />
     
-      <rect x="702" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:1.340s" x="702" y="41" width="16" height="16" rx="3.5" fill="#E1141A" />
+      <rect x="702" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:1.340s" x="702" y="41" width="16" height="16" rx="3.5" fill="#7C3AED" />
     
-      <rect x="724" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:1.405s" x="724" y="41" width="16" height="16" rx="3.5" fill="#E1141A" />
+      <rect x="724" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:1.405s" x="724" y="41" width="16" height="16" rx="3.5" fill="#7C3AED" />
     
-      <rect x="746" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:1.470s" x="746" y="41" width="16" height="16" rx="3.5" fill="#FF5A5E" />
+      <rect x="746" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:1.470s" x="746" y="41" width="16" height="16" rx="3.5" fill="#A855F7" />
     
-      <rect x="768" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:1.535s" x="768" y="41" width="16" height="16" rx="3.5" fill="#FF5A5E" />
+      <rect x="768" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:1.535s" x="768" y="41" width="16" height="16" rx="3.5" fill="#A855F7" />
     
-      <rect x="790" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:1.600s" x="790" y="41" width="16" height="16" rx="3.5" fill="#FF5A5E" />
+      <rect x="790" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:1.600s" x="790" y="41" width="16" height="16" rx="3.5" fill="#A855F7" />
     
-      <rect x="812" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:1.665s" x="812" y="41" width="16" height="16" rx="3.5" fill="#FF5A5E" />
+      <rect x="812" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:1.665s" x="812" y="41" width="16" height="16" rx="3.5" fill="#A855F7" />
     
-      <rect x="834" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:1.730s" x="834" y="41" width="16" height="16" rx="3.5" fill="#FF5A5E" />
+      <rect x="834" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:1.730s" x="834" y="41" width="16" height="16" rx="3.5" fill="#A855F7" />
     
-      <rect x="856" y="41" width="16" height="16" rx="3.5" fill="#24100F" />
-      <rect class="pop" style="--d:1.795s" x="856" y="41" width="16" height="16" rx="3.5" fill="#FF5A5E" />
+      <rect x="856" y="41" width="16" height="16" rx="3.5" fill="#1B122B" />
+      <rect class="pop" style="--d:1.795s" x="856" y="41" width="16" height="16" rx="3.5" fill="#A855F7" />
     
-    <text class="fade" style="--d:1.95s" x="1238" y="55" font-size="15" font-weight="700" text-anchor="end" fill="#FF5A5E">Everything up-to-date</text>
-    <text x="40" y="88" font-size="11.5" fill="#A98F8B">@Muh5895 • rendered with Node.js SVG cards</text>
-    <text x="1238" y="88" font-size="11.5" text-anchor="end" fill="#A98F8B">profile/config.json</text>
+    <text class="fade" style="--d:1.95s" x="1238" y="55" font-size="15" font-weight="700" text-anchor="end" fill="#A855F7">Everything up-to-date</text>
+    <text x="40" y="88" font-size="11.5" fill="#A392C2">@Muh5895 • rendered with Node.js SVG cards</text>
+    <text x="1238" y="88" font-size="11.5" text-anchor="end" fill="#A392C2">profile/config.json</text>
   
 </svg>

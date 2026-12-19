@@ -23,7 +23,6 @@ function mixHex(hexA, hexB, t) {
 }
 
 function buildSevenShades(squares) {
-  // Interpolate smoothly across the 4 active accent squares (index 1..4) into 7 shades.
   const stops = squares.slice(1);
   const shades = [];
   for (let i = 0; i < 7; i += 1) {
@@ -47,6 +46,7 @@ export const PALETTES = {
       highlight: '#FF4D52',
       sweep: '#FFFFFF',
       badgeBg: '#F1E2DD',
+      langSwatches: ['#E1141A', '#9A0B10', '#D97706', '#F08A80', '#5A0D12', '#7A5E5A'],
     },
     dark: {
       bg: '#140A0B',
@@ -58,12 +58,39 @@ export const PALETTES = {
       highlight: '#FF8A8E',
       sweep: '#FFF2F0',
       badgeBg: '#24100F',
+      langSwatches: ['#FF5A5E', '#E1141A', '#F59E0B', '#F08A80', '#9A1218', '#7A5E5A'],
+    },
+  },
+  purple: {
+    light: {
+      bg: '#F7F3FC',
+      surface: '#EFE7FA',
+      border: '#DCCCEE',
+      text: '#160B26',
+      muted: '#685685',
+      squares: ['#EAE1F6', '#CFB3F2', '#9863DF', '#6B28C8', '#3B0764'],
+      highlight: '#7C3AED',
+      sweep: '#FFFFFF',
+      badgeBg: '#EAE1F6',
+      langSwatches: ['#6B28C8', '#3B0764', '#9863DF', '#DB2777', '#4C1D95', '#685685'],
+    },
+    dark: {
+      bg: '#0D0814',
+      surface: '#140D20',
+      border: '#2D1E45',
+      text: '#F4EEFF',
+      muted: '#A392C2',
+      squares: ['#1B122B', '#371B58', '#58298E', '#7C3AED', '#A855F7'],
+      highlight: '#C084FC',
+      sweep: '#F5EEFF',
+      badgeBg: '#1B122B',
+      langSwatches: ['#A855F7', '#7C3AED', '#58298E', '#EC4899', '#38BDF8', '#A392C2'],
     },
   },
 };
 
-export function getPalette(themeName = 'red', mode = 'dark') {
-  const theme = PALETTES[themeName] || PALETTES.red;
+export function getPalette(themeName = 'purple', mode = 'dark') {
+  const theme = PALETTES[themeName] || PALETTES.purple;
   const pal = theme[mode] || theme.dark;
   return {
     ...pal,

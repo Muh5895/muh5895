@@ -83,42 +83,42 @@
       }
     }
   ]]></style>
-  <rect x="1" y="1" width="1278" height="274" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="1.5" />
+  <rect x="1" y="1" width="1278" height="274" rx="16" fill="#0D0814" stroke="#2D1E45" stroke-width="1.5" />
   
-    <text x="40" y="44" font-size="13" font-weight="700" fill="#A98F8B">ABOUT // git log --graph --oneline</text>
-    <line class="branchLine" x1="64" y1="88" x2="64" y2="230" stroke="#9A1218" stroke-width="2.5" stroke-linecap="round" />
+    <text x="40" y="44" font-size="13" font-weight="700" fill="#A392C2">ABOUT // git log --graph --oneline</text>
+    <line class="branchLine" x1="64" y1="88" x2="64" y2="230" stroke="#58298E" stroke-width="2.5" stroke-linecap="round" />
     
         <g class="fade" style="--d:0.22s">
-          <rect x="57" y="82" width="14" height="14" rx="3.5" fill="#FF5A5E" stroke="#140A0B" stroke-width="2" />
-          <text x="90" y="94" font-size="14" font-weight="700" fill="#FF5A5E">a4621ed</text>
-          <rect x="166" y="79" width="116" height="22" rx="6" fill="#1C0E10" stroke="#E1141A" stroke-width="1" />
-                 <text x="224" y="94" font-size="11.5" font-weight="700" text-anchor="middle" fill="#FBF3EC">HEAD -> main</text>
-          <text x="294" y="94" font-size="14.5" fill="#FBF3EC">feat(funid): unified account platform across Web, Android &amp; PC</text>
-          <text x="1238" y="94" font-size="13" text-anchor="end" fill="#A98F8B">today</text>
+          <rect x="57" y="82" width="14" height="14" rx="3.5" fill="#A855F7" stroke="#0D0814" stroke-width="2" />
+          <text x="90" y="94" font-size="14" font-weight="700" fill="#A855F7">faf4c9d</text>
+          <rect x="166" y="79" width="116" height="22" rx="6" fill="#140D20" stroke="#7C3AED" stroke-width="1" />
+                 <text x="224" y="94" font-size="11.5" font-weight="700" text-anchor="middle" fill="#F4EEFF">HEAD -> main</text>
+          <text x="294" y="94" font-size="14.5" fill="#F4EEFF">feat(funid): unified account platform across Web, Android &amp; Windows PC</text>
+          <text x="1238" y="94" font-size="13" text-anchor="end" fill="#A392C2">today</text>
         </g>
       
         <g class="fade" style="--d:0.42s">
-          <rect x="57" y="128" width="14" height="14" rx="3.5" fill="#9A1218" stroke="#140A0B" stroke-width="2" />
-          <text x="90" y="140" font-size="14" font-weight="700" fill="#FF5A5E">e3e0dc8</text>
+          <rect x="57" y="128" width="14" height="14" rx="3.5" fill="#58298E" stroke="#0D0814" stroke-width="2" />
+          <text x="90" y="140" font-size="14" font-weight="700" fill="#A855F7">5c80e6e</text>
           
-          <text x="178" y="140" font-size="14.5" fill="#FBF3EC">feat(quakesafe): live Kandilli tracking &amp; emergency coordination</text>
-          <text x="1238" y="140" font-size="13" text-anchor="end" fill="#A98F8B">this week</text>
+          <text x="178" y="140" font-size="14.5" fill="#F4EEFF">feat(quakesafe): free disaster safety &amp; live Kandilli tracking</text>
+          <text x="1238" y="140" font-size="13" text-anchor="end" fill="#A392C2">this week</text>
         </g>
       
         <g class="fade" style="--d:0.62s">
-          <rect x="57" y="174" width="14" height="14" rx="3.5" fill="#9A1218" stroke="#140A0B" stroke-width="2" />
-          <text x="90" y="186" font-size="14" font-weight="700" fill="#FF5A5E">af7eca4</text>
+          <rect x="57" y="174" width="14" height="14" rx="3.5" fill="#58298E" stroke="#0D0814" stroke-width="2" />
+          <text x="90" y="186" font-size="14" font-weight="700" fill="#A855F7">706b206</text>
           
-          <text x="178" y="186" font-size="14.5" fill="#FBF3EC">ship(funapi): keyless developer endpoints &amp; Nexy AI workflows</text>
-          <text x="1238" y="186" font-size="13" text-anchor="end" fill="#A98F8B">last month</text>
+          <text x="178" y="186" font-size="14.5" fill="#F4EEFF">ship(funapi): keyless developer endpoints, Nexy AI &amp; FunBot</text>
+          <text x="1238" y="186" font-size="13" text-anchor="end" fill="#A392C2">last month</text>
         </g>
       
         <g class="fade" style="--d:0.82s">
-          <rect x="57" y="220" width="14" height="14" rx="3.5" fill="#9A1218" stroke="#140A0B" stroke-width="2" />
-          <text x="90" y="232" font-size="14" font-weight="700" fill="#FF5A5E">8f36524</text>
+          <rect x="57" y="220" width="14" height="14" rx="3.5" fill="#58298E" stroke="#0D0814" stroke-width="2" />
+          <text x="90" y="232" font-size="14" font-weight="700" fill="#A855F7">a8cae4c</text>
           
-          <text x="178" y="232" font-size="14.5" fill="#FBF3EC">init(funteknoloji): started building on GitHub &amp; Fun ecosystem</text>
-          <text x="1238" y="232" font-size="13" text-anchor="end" fill="#A98F8B">2024</text>
+          <text x="178" y="232" font-size="14.5" fill="#F4EEFF">init(funteknoloji): founded Fun Teknoloji (est. 2025) &amp; started on GitHub</text>
+          <text x="1238" y="232" font-size="13" text-anchor="end" fill="#A392C2">2024</text>
         </g>
       
   

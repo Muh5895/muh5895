@@ -5,9 +5,22 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
+const configPath = path.join(__dirname, 'config.json');
 const port = Number(process.env.PORT || 4173);
 
-const HTML = `<!doctype html>
+function renderHtml(config) {
+  const projectRows = [];
+  for (let i = 0; i < config.projects.length; i += 2) {
+    const pair = config.projects.slice(i, i + 2).map((p, off) => ({ p, idx: i + off + 1 }));
+    projectRows.push(pair);
+  }
+  const linkRows = [];
+  for (let i = 0; i < config.links.length; i += 4) {
+    const row = config.links.slice(i, i + 4).map((l, off) => ({ l, idx: i + off + 1 }));
+    linkRows.push(row);
+  }
+
+  return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -50,8 +63,8 @@ const HTML = `<!doctype html>
       font-weight: 600;
     }
     button.active {
-      background: #e1141a;
-      border-color: #e1141a;
+      background: #7c3aed;
+      border-color: #7c3aed;
       color: #ffffff;
     }
     .readme-wrap {
@@ -62,8 +75,6 @@ const HTML = `<!doctype html>
       border-radius: 10px;
       text-align: center;
     }
-    .readme-wrap img { display: inline-block; vertical-align: top; }
-    .stack > img, .stack > a { margin-bottom: 12px; }
     .row {
       display: flex;
       justify-content: center;
@@ -72,7 +83,7 @@ const HTML = `<!doctype html>
       flex-wrap: wrap;
     }
     .pair { width: 49%; min-width: 280px; }
-    .pair img { width: 100%; }
+    .pair img { width: 100%; height: auto; display: block; }
     .link-item { width: 23.5%; min-width: 150px; }
     .link-item img { width: 100%; height: auto; display: block; }
     .full { width: 100%; margin: 10px 0; }
@@ -89,14 +100,27 @@ const HTML = `<!doctype html>
   </div>
   <main class="readme-wrap" id="preview"></main>
   <script>
+    const PROJECT_ROWS = ${JSON.stringify(projectRows)};
+    const LINK_ROWS = ${JSON.stringify(linkRows)};
     let mode = 'dark';
     function card(name, alt) {
-      return '<img src="/profile/cards/' + name + '-' + mode + '.svg" alt="' + alt + '" />';
+      return '<img src="/profile/cards/' + name + '-' + mode + '.svg?t=' + Date.now() + '" alt="' + alt + '" />';
     }
     function render() {
       document.body.className = mode;
       document.getElementById('btn-dark').className = mode === 'dark' ? 'active' : '';
       document.getElementById('btn-light').className = mode === 'light' ? 'active' : '';
+      const projectsHtml = PROJECT_ROWS.map((pair) =>
+        '<div class="row">' +
+          pair.map((item) => '<a class="pair" href="' + item.p.url + '" target="_blank">' + card('project-' + item.idx, item.p.name) + '</a>').join('') +
+        '</div>'
+      ).join('');
+      const linksHtml = LINK_ROWS.map((row) =>
+        '<div class="row">' +
+          row.map((item) => '<a class="link-item" href="' + item.l.url + '" target="_blank">' + card('link-' + item.idx, item.l.label) + '</a>').join('') +
+        '</div>'
+      ).join('');
+
       document.getElementById('preview').innerHTML = [
         '<div class="full">' + card('header', 'Header') + '</div>',
         '<div class="full">' + card('about', 'About') + '</div>',
@@ -106,21 +130,10 @@ const HTML = `<!doctype html>
           '<div class="pair">' + card('languages', 'Languages') + '</div>' +
         '</div>',
         '<div class="full">' + card('streak', 'Streak') + '</div>',
+        '<div class="full">' + card('ecosystem', 'Ecosystem') + '</div>',
         '<div class="full">' + card('projects-heading', 'Projects') + '</div>',
-        '<div class="row">' +
-          '<a class="pair" href="https://account.funteknoloji.com" target="_blank">' + card('project-1', 'FunID') + '</a>' +
-          '<a class="pair" href="https://quakesafe.funteknoloji.com" target="_blank">' + card('project-2', 'QuakeSafe') + '</a>' +
-        '</div>',
-        '<div class="row">' +
-          '<a class="pair" href="https://api.funteknoloji.com" target="_blank">' + card('project-3', 'FunApi') + '</a>' +
-          '<a class="pair" href="https://funteknoloji.com/nexy" target="_blank">' + card('project-4', 'Nexy') + '</a>' +
-        '</div>',
-        '<div class="row">' +
-          '<a class="link-item" href="https://muhammederbay.funteknoloji.com/" target="_blank">' + card('link-1', 'Website') + '</a>' +
-          '<a class="link-item" href="https://github.com/Muh5895" target="_blank">' + card('link-2', 'GitHub') + '</a>' +
-          '<a class="link-item" href="https://www.linkedin.com/in/muh-erbay" target="_blank">' + card('link-3', 'LinkedIn') + '</a>' +
-          '<a class="link-item" href="mailto:muhammed@funteknoloji.com">' + card('link-4', 'Email') + '</a>' +
-        '</div>',
+        projectsHtml,
+        linksHtml,
         '<div class="full">' + card('footer', 'Footer') + '</div>',
       ].join('');
     }
@@ -132,12 +145,14 @@ const HTML = `<!doctype html>
   </script>
 </body>
 </html>`;
+}
 
 const server = http.createServer(async (req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
   if (urlPath === '/' || urlPath === '/index.html') {
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end(HTML);
+    const config = JSON.parse(await fs.readFile(configPath, 'utf8'));
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(renderHtml(config));
     return;
   }
 

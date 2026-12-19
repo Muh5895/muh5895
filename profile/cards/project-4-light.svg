@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="630" height="216" viewBox="0 0 630 216" role="img" aria-label="Nexy — AI-powered smart business assistant streamlining daily workflows and productivity.">
-  <title>Nexy — AI-powered smart business assistant streamlining daily workflows and productivity.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="216" viewBox="0 0 630 216" role="img" aria-label="Nexy Assistant — AI-powered smart business assistant streamlining daily workflows and team productivity.">
+  <title>Nexy Assistant — AI-powered smart business assistant streamlining daily workflows and team productivity.</title>
   <style><![CDATA[
     
     @font-face {
@@ -72,25 +72,25 @@
       }
     }
   ]]></style>
-  <rect x="1" y="1" width="628" height="214" rx="16" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5" />
+  <rect x="1" y="1" width="628" height="214" rx="16" fill="#F7F3FC" stroke="#DCCCEE" stroke-width="1.5" />
   
     <g class="fade" style="--d:0.46s">
-      <rect x="32" y="30" width="16" height="16" rx="4" fill="#E1141A" />
-      <text x="58" y="45" font-size="21" font-weight="700" fill="#1E0B0C">Nexy</text>
-      <text x="32" y="88" font-size="13.5" fill="#7A5E5A">AI-powered smart business assistant streamlining daily workflows</text><text x="32" y="112" font-size="13.5" fill="#7A5E5A">and productivity.</text>
-      <rect x="32" y="163" width="11" height="11" rx="3" fill="#9A0B10" />
-      <text x="50" y="173" font-size="12.5" font-weight="700" fill="#1E0B0C">TypeScript</text>
+      <rect x="32" y="30" width="16" height="16" rx="4" fill="#6B28C8" />
+      <text x="58" y="45" font-size="21" font-weight="700" fill="#160B26">Nexy Assistant</text>
+      <text x="32" y="88" font-size="13.5" fill="#685685">AI-powered smart business assistant streamlining daily workflows</text><text x="32" y="112" font-size="13.5" fill="#685685">and team productivity.</text>
+      <rect x="32" y="163" width="11" height="11" rx="3" fill="#3B0764" />
+      <text x="50" y="173" font-size="12.5" font-weight="700" fill="#160B26">TypeScript</text>
       
-        <rect x="540" y="156" width="54" height="26" rx="7" fill="#F6E9DF" stroke="#EAD3CC" stroke-width="1" />
-        <text x="567" y="173" font-size="11.5" font-weight="600" text-anchor="middle" fill="#7A5E5A">Web</text>
+        <rect x="540" y="156" width="54" height="26" rx="7" fill="#EFE7FA" stroke="#DCCCEE" stroke-width="1" />
+        <text x="567" y="173" font-size="11.5" font-weight="600" text-anchor="middle" fill="#685685">Web</text>
       
-        <rect x="443.6" y="156" width="88.39999999999999" height="26" rx="7" fill="#F6E9DF" stroke="#EAD3CC" stroke-width="1" />
-        <text x="487.8" y="173" font-size="11.5" font-weight="600" text-anchor="middle" fill="#7A5E5A">Workflows</text>
+        <rect x="443.6" y="156" width="88.39999999999999" height="26" rx="7" fill="#EFE7FA" stroke="#DCCCEE" stroke-width="1" />
+        <text x="487.8" y="173" font-size="11.5" font-weight="600" text-anchor="middle" fill="#685685">Workflows</text>
       
-        <rect x="381.6" y="156" width="54" height="26" rx="7" fill="#F6E9DF" stroke="#EAD3CC" stroke-width="1" />
-        <text x="408.6" y="173" font-size="11.5" font-weight="600" text-anchor="middle" fill="#7A5E5A">AI</text>
+        <rect x="381.6" y="156" width="54" height="26" rx="7" fill="#EFE7FA" stroke="#DCCCEE" stroke-width="1" />
+        <text x="408.6" y="173" font-size="11.5" font-weight="600" text-anchor="middle" fill="#685685">AI</text>
       
     </g>
-    <rect class="pop" style="--d:0.23s" x="562" y="26" width="10" height="10" rx="2.5" fill="#F7C6BF" /><rect class="pop" style="--d:0.23s" x="548" y="40" width="10" height="10" rx="2.5" fill="#F7C6BF" /><rect class="pop" style="--d:0.31s" x="562" y="40" width="10" height="10" rx="2.5" fill="#F08A80" /><rect class="pop" style="--d:0.39s" x="576" y="40" width="10" height="10" rx="2.5" fill="#E1141A" /><rect class="pop" style="--d:0.39s" x="562" y="54" width="10" height="10" rx="2.5" fill="#E1141A" />
+    <rect class="pop" style="--d:0.23s" x="562" y="26" width="10" height="10" rx="2.5" fill="#CFB3F2" /><rect class="pop" style="--d:0.23s" x="548" y="40" width="10" height="10" rx="2.5" fill="#CFB3F2" /><rect class="pop" style="--d:0.31s" x="562" y="40" width="10" height="10" rx="2.5" fill="#9863DF" /><rect class="pop" style="--d:0.39s" x="576" y="40" width="10" height="10" rx="2.5" fill="#6B28C8" /><rect class="pop" style="--d:0.39s" x="562" y="54" width="10" height="10" rx="2.5" fill="#6B28C8" />
   
 </svg>

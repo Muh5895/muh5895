@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { avatarToGrid } from './lib/avatar.mjs';
 import {
   renderAboutCard,
+  renderEcosystemCard,
   renderFooterCard,
   renderHeaderCard,
   renderLanguagesCard,
@@ -17,6 +18,7 @@ import {
 import { buildEmbeddedFontCss } from './lib/fonts.mjs';
 import { getPalette } from './lib/palette.mjs';
 import { buildSampleData } from './lib/sampleData.mjs';
+import { escapeXml } from './lib/svgShell.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -42,21 +44,49 @@ function pictureTag(cardName, alt, width) {
     `<picture>`,
     `  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${cardName}-dark.svg" />`,
     `  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/${cardName}-light.svg" />`,
-    `  <img src="./profile/cards/${cardName}-dark.svg" alt="${alt}" width="${width}" />`,
+    `  <img src="./profile/cards/${cardName}-dark.svg" alt="${escapeXml(alt)}" width="${width}" />`,
     `</picture>`,
   ].join('\n');
 }
 
-function buildReadme(config) {
-  const projectLinks = config.projects.slice(0, 4).map((p, idx) =>
-    `<a href="${p.url}">\n${pictureTag(`project-${idx + 1}`, `${p.name} — ${p.description}`, '49%')}\n</a>`,
-  );
+function chunk(arr, size) {
+  const rows = [];
+  for (let i = 0; i < arr.length; i += size) {
+    rows.push(arr.slice(i, i + size));
+  }
+  return rows;
+}
 
-  const linkButtons = config.links.slice(0, 4).map((l, idx) =>
-    `<a href="${l.url}">\n${pictureTag(`link-${idx + 1}`, `${l.label} (${l.handle})`, '23%')}\n</a>`,
-  );
+function buildReadme(config) {
+  const projectRows = chunk(
+    config.projects.map(
+      (p, idx) =>
+        `<a href="${p.url}">\n${pictureTag(`project-${idx + 1}`, `${p.name} — ${p.description}`, '49%')}\n</a>`,
+    ),
+    2,
+  )
+    .map((pair) => `<p>\n${pair.join('\n')}\n</p>`)
+    .join('\n\n');
+
+  const linkRows = chunk(
+    config.links.map(
+      (l, idx) => `<a href="${l.url}">\n${pictureTag(`link-${idx + 1}`, `${l.label} (${l.handle})`, '23%')}\n</a>`,
+    ),
+    4,
+  )
+    .map((row) => `<p>\n${row.join('\n')}\n</p>`)
+    .join('\n\n');
 
   return `<div align="center">
+
+<p align="right">
+  <a href="https://github.com/Muh5895">
+    <img src="https://img.shields.io/badge/EN-7C3AED?style=flat-square" alt="English" />
+  </a>
+  <a href="https://github.com/Muh5895/muh5895/blob/main/README.tr.md">
+    <img src="https://img.shields.io/badge/TR-2D1E45?style=flat-square" alt="Türkçe" />
+  </a>
+</p>
 
 ${pictureTag('header', `${config.headerName} — ${config.role}`, '100%')}
 
@@ -79,21 +109,15 @@ ${pictureTag('streak', 'Contribution Streak', '100%')}
 
 <br />
 
+${pictureTag('ecosystem', 'Multi-Platform Ecosystem Architecture', '100%')}
+
+<br />
+
 ${pictureTag('projects-heading', 'Featured Projects', '100%')}
 
-<p>
-${projectLinks[0]}
-${projectLinks[1]}
-</p>
+${projectRows}
 
-<p>
-${projectLinks[2]}
-${projectLinks[3]}
-</p>
-
-<p>
-${linkButtons.join('\n')}
-</p>
+${linkRows}
 
 ${pictureTag('footer', 'git push origin main — Everything up-to-date', '100%')}
 
@@ -115,39 +139,36 @@ async function main() {
   const avatarPath = path.resolve(rootDir, config.avatar || 'profile/avatar.jpg');
   const portraitGrid = await avatarToGrid(avatarPath, 40);
 
-  const allTextSamples = [
-    config.headerName,
-    config.username,
-    config.role,
-    config.location,
-    'Contribution-square profile • auto-updated daily via GitHub Actions Less More',
-    'ABOUT // git log --graph --oneline HEAD -> main',
-    ...config.about.flatMap((a) => [a.message, a.date]),
-    'STACK // tools & technologies',
-    ...config.stack.map((s) => s.name),
-    'STATS // github activity Commits PRs Issues Stars Repos Sample data',
-    'LANGUAGES // 100 squares (1% each) Other',
-    ...data.languages.map((l) => l.name),
-    'STREAK // 52-week contribution graph TOTAL CONTRIBUTIONS CURRENT STREAK LONGEST STREAK days Longest streak highlighted day by day Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec',
-    'PROJECTS // featured builds',
-    ...config.projects.flatMap((p) => [p.name, p.description, p.language, ...(p.tags || [])]),
-    ...config.links.flatMap((l) => [l.label, l.handle]),
-    '$ git push origin main Everything up-to-date rendered with Node.js SVG cards profile/config.json',
-  ];
-
   await fs.mkdir(cardsDir, { recursive: true });
+
+  // Remove stale card files so renamed/removed cards don't linger.
+  const existing = await fs.readdir(cardsDir);
+  await Promise.all(
+    existing
+      .filter((f) => f.endsWith('.svg'))
+      .map((f) => fs.unlink(path.join(cardsDir, f))),
+  );
 
   const written = [];
   for (const mode of ['light', 'dark']) {
-    const pal = getPalette(config.theme || 'red', mode);
+    const pal = getPalette(config.theme || 'purple', mode);
 
     const cardSpecs = [
       {
-        text: [config.headerName, config.username, config.role, config.location, 'Contribution-square profile • auto-updated daily via GitHub Actions Less More @'],
+        text: [
+          config.headerName,
+          config.username,
+          config.role,
+          config.location,
+          'Contribution-square profile • auto-updated daily via GitHub Actions Less More @',
+        ],
         build: (fontCss) => renderHeaderCard(config, portraitGrid, pal, fontCss),
       },
       {
-        text: ['ABOUT // git log --graph --oneline HEAD -> mainabcdef0123456789', ...config.about.flatMap((a) => [a.message, a.date])],
+        text: [
+          'ABOUT // git log --graph --oneline HEAD -> mainabcdef0123456789',
+          ...config.about.flatMap((a) => [a.message, a.date]),
+        ],
         build: (fontCss) => renderAboutCard(config, pal, fontCss),
       },
       {
@@ -169,25 +190,35 @@ async function main() {
         build: (fontCss) => renderStreakCard(config, data, pal, fontCss),
       },
       {
+        text: [
+          'ECOSYSTEM // multi-platform architecture (Web • Android • Windows Desktop)',
+          ...(config.ecosystem || []).flatMap((e) => [e.platform, e.products, e.stack]),
+        ],
+        build: (fontCss) => renderEcosystemCard(config, pal, fontCss),
+      },
+      {
         text: ['PROJECTS // featured builds'],
         build: (fontCss) => renderProjectsHeadingCard(pal, fontCss),
       },
-      ...config.projects.slice(0, 4).map((project, idx) => ({
+      ...config.projects.map((project, idx) => ({
         text: [project.name, project.description, project.language, ...(project.tags || []), '…'],
         build: (fontCss) => renderProjectCard(project, idx, pal, fontCss),
       })),
-      ...config.links.slice(0, 4).map((link, idx) => ({
+      ...config.links.map((link, idx) => ({
         text: [link.label, link.handle],
         build: (fontCss) => renderLinkCard(link, idx, pal, fontCss),
       })),
       {
-        text: ['$ git push origin main Everything up-to-date rendered with Node.js SVG cards profile/config.json @•', config.username],
+        text: [
+          '$ git push origin main Everything up-to-date rendered with Node.js SVG cards profile/config.json @•',
+          config.username,
+        ],
         build: (fontCss) => renderFooterCard(config, pal, fontCss),
       },
     ];
 
     for (const spec of cardSpecs) {
-      const fontCss = await buildEmbeddedFontCss(spec.text.length ? spec.text : allTextSamples);
+      const fontCss = await buildEmbeddedFontCss(spec.text);
       const { name, svg } = spec.build(fontCss);
       const fileName = `${name}-${mode}.svg`;
       assertValidSvg(fileName, svg);

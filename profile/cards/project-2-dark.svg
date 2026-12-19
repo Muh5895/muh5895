@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="630" height="216" viewBox="0 0 630 216" role="img" aria-label="QuakeSafe — Free disaster safety platform with live earthquake tracking and family sync.">
-  <title>QuakeSafe — Free disaster safety platform with live earthquake tracking and family sync.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="216" viewBox="0 0 630 216" role="img" aria-label="QuakeSafe — Free disaster safety platform with live Kandilli earthquake tracking and family sync.">
+  <title>QuakeSafe — Free disaster safety platform with live Kandilli earthquake tracking and family sync.</title>
   <style><![CDATA[
     
     @font-face {
@@ -72,25 +72,25 @@
       }
     }
   ]]></style>
-  <rect x="1" y="1" width="628" height="214" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="1.5" />
+  <rect x="1" y="1" width="628" height="214" rx="16" fill="#0D0814" stroke="#2D1E45" stroke-width="1.5" />
   
     <g class="fade" style="--d:0.22s">
-      <rect x="32" y="30" width="16" height="16" rx="4" fill="#E1141A" />
-      <text x="58" y="45" font-size="21" font-weight="700" fill="#FBF3EC">QuakeSafe</text>
-      <text x="32" y="88" font-size="13.5" fill="#A98F8B">Free disaster safety platform with live earthquake tracking and</text><text x="32" y="112" font-size="13.5" fill="#A98F8B">family sync.</text>
-      <rect x="32" y="163" width="11" height="11" rx="3" fill="#FF5A5E" />
-      <text x="50" y="173" font-size="12.5" font-weight="700" fill="#FBF3EC">TypeScript</text>
+      <rect x="32" y="30" width="16" height="16" rx="4" fill="#7C3AED" />
+      <text x="58" y="45" font-size="21" font-weight="700" fill="#F4EEFF">QuakeSafe</text>
+      <text x="32" y="88" font-size="13.5" fill="#A392C2">Free disaster safety platform with live Kandilli earthquake</text><text x="32" y="112" font-size="13.5" fill="#A392C2">tracking and family sync.</text>
+      <rect x="32" y="163" width="11" height="11" rx="3" fill="#A855F7" />
+      <text x="50" y="173" font-size="12.5" font-weight="700" fill="#F4EEFF">TypeScript</text>
       
-        <rect x="540" y="156" width="54" height="26" rx="7" fill="#1C0E10" stroke="#2E1A1C" stroke-width="1" />
-        <text x="567" y="173" font-size="11.5" font-weight="600" text-anchor="middle" fill="#A98F8B">Vite</text>
+        <rect x="540" y="156" width="54" height="26" rx="7" fill="#140D20" stroke="#2D1E45" stroke-width="1" />
+        <text x="567" y="173" font-size="11.5" font-weight="600" text-anchor="middle" fill="#A392C2">Vite</text>
       
-        <rect x="466.4" y="156" width="65.6" height="26" rx="7" fill="#1C0E10" stroke="#2E1A1C" stroke-width="1" />
-        <text x="499.2" y="173" font-size="11.5" font-weight="600" text-anchor="middle" fill="#A98F8B">Kotlin</text>
+        <rect x="466.4" y="156" width="65.6" height="26" rx="7" fill="#140D20" stroke="#2D1E45" stroke-width="1" />
+        <text x="499.2" y="173" font-size="11.5" font-weight="600" text-anchor="middle" fill="#A392C2">Kotlin</text>
       
-        <rect x="400.4" y="156" width="58" height="26" rx="7" fill="#1C0E10" stroke="#2E1A1C" stroke-width="1" />
-        <text x="429.4" y="173" font-size="11.5" font-weight="600" text-anchor="middle" fill="#A98F8B">React</text>
+        <rect x="400.4" y="156" width="58" height="26" rx="7" fill="#140D20" stroke="#2D1E45" stroke-width="1" />
+        <text x="429.4" y="173" font-size="11.5" font-weight="600" text-anchor="middle" fill="#A392C2">React</text>
       
     </g>
-    <rect class="pop" style="--d:0.23s" x="562" y="26" width="10" height="10" rx="2.5" fill="#E1141A" /><rect class="pop" style="--d:0.23s" x="548" y="40" width="10" height="10" rx="2.5" fill="#E1141A" /><rect class="pop" style="--d:0.31s" x="562" y="40" width="10" height="10" rx="2.5" fill="#FF5A5E" /><rect class="pop" style="--d:0.39s" x="576" y="40" width="10" height="10" rx="2.5" fill="#5A0D12" /><rect class="pop" style="--d:0.39s" x="562" y="54" width="10" height="10" rx="2.5" fill="#5A0D12" />
+    <rect class="pop" style="--d:0.23s" x="562" y="26" width="10" height="10" rx="2.5" fill="#7C3AED" /><rect class="pop" style="--d:0.23s" x="548" y="40" width="10" height="10" rx="2.5" fill="#7C3AED" /><rect class="pop" style="--d:0.31s" x="562" y="40" width="10" height="10" rx="2.5" fill="#A855F7" /><rect class="pop" style="--d:0.39s" x="576" y="40" width="10" height="10" rx="2.5" fill="#371B58" /><rect class="pop" style="--d:0.39s" x="562" y="54" width="10" height="10" rx="2.5" fill="#371B58" />
   
 </svg>

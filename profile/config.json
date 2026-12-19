@@ -1,42 +1,70 @@
 {
   "username": "Muh5895",
   "headerName": "MUHAMMED",
-  "role": "Founder & CEO @ Fun Teknoloji • Web, Android & Desktop",
+  "role": "Founder & CEO @ Fun Teknoloji • Web, Android & Windows Desktop",
   "location": "Türkiye",
   "avatar": "profile/avatar.jpg",
-  "theme": "red",
+  "theme": "purple",
   "about": [
     {
-      "message": "feat(funid): unified account platform across Web, Android & PC",
+      "message": "feat(funid): unified account platform across Web, Android & Windows PC",
       "date": "today"
     },
     {
-      "message": "feat(quakesafe): live Kandilli tracking & emergency coordination",
+      "message": "feat(quakesafe): free disaster safety & live Kandilli tracking",
       "date": "this week"
     },
     {
-      "message": "ship(funapi): keyless developer endpoints & Nexy AI workflows",
+      "message": "ship(funapi): keyless developer endpoints, Nexy AI & FunBot",
       "date": "last month"
     },
     {
-      "message": "init(funteknoloji): started building on GitHub & Fun ecosystem",
+      "message": "init(funteknoloji): founded Fun Teknoloji (est. 2025) & started on GitHub",
       "date": "2024"
+    }
+  ],
+  "ecosystem": [
+    {
+      "platform": "Web Apps",
+      "products": "FunID, QuakeSafe, FunApi, Fun Teknoloji Website",
+      "stack": "React 19 • Next.js • TanStack • Tailwind CSS • Framer Motion • Vite"
+    },
+    {
+      "platform": "Android Mobile",
+      "products": "FunID Mobile, QuakeSafe Mobile",
+      "stack": "Kotlin • Jetpack Compose • Kotlin Serialization • Material 3"
+    },
+    {
+      "platform": "Windows Desktop",
+      "products": "FunID PC",
+      "stack": "Kotlin • Compose Desktop • Material 3 • OkHttp • JNA"
+    },
+    {
+      "platform": "Backend & Cloud",
+      "products": "FunID Services, FunApi, FunBot",
+      "stack": "Node.js • Express • Better Auth • Supabase • PostgreSQL • Discord.js"
     }
   ],
   "stack": [
     { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
     { "name": "Kotlin", "icon": "kotlin" },
+    { "name": "HTML5", "icon": "html5" },
+    { "name": "CSS3", "icon": "css3" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
     { "name": "React", "icon": "react" },
     { "name": "Next.js", "icon": "nextdotjs" },
-    { "name": "Compose", "icon": "jetpackcompose" },
+    { "name": "TanStack", "icon": "tanstack" },
     { "name": "Tailwind", "icon": "tailwindcss" },
+    { "name": "Vite", "icon": "vite" },
+    { "name": "Framer", "icon": "framer" },
+    { "name": "Radix UI", "icon": "radixui" },
+    { "name": "Android", "icon": "android" },
+    { "name": "Compose", "icon": "jetpackcompose" },
+    { "name": "Material 3", "icon": "material3" },
     { "name": "Node.js", "icon": "nodedotjs" },
     { "name": "Express", "icon": "express" },
     { "name": "Supabase", "icon": "supabase" },
-    { "name": "PostgreSQL", "icon": "postgresql" },
-    { "name": "TanStack", "icon": "tanstack" },
-    { "name": "Vite", "icon": "vite" },
-    { "name": "Framer", "icon": "framer" },
     { "name": "Better Auth", "icon": "betterauth" },
     { "name": "Discord.js", "icon": "discorddotjs" },
     { "name": "Git", "icon": "git" }
@@ -45,38 +73,58 @@
     {
       "name": "FunID",
       "url": "https://account.funteknoloji.com",
-      "description": "Centralized identity and account platform across Web, Android, and Windows.",
+      "description": "Centralized identity and account platform across Web, Android, and Windows Desktop.",
       "language": "Kotlin",
       "tags": ["React 19", "Compose", "Supabase"]
     },
     {
       "name": "QuakeSafe",
       "url": "https://quakesafe.funteknoloji.com",
-      "description": "Free disaster safety platform with live earthquake tracking and family sync.",
+      "description": "Free disaster safety platform with live Kandilli earthquake tracking and family sync.",
       "language": "TypeScript",
       "tags": ["React", "Kotlin", "Vite"]
     },
     {
       "name": "FunApi",
       "url": "https://api.funteknoloji.com",
-      "description": "High-speed, API-keyless developer service for network and utility endpoints.",
+      "description": "High-speed, API-keyless developer service for network, security, and utility endpoints.",
       "language": "TypeScript",
       "tags": ["Express", "React 19", "REST"]
     },
     {
-      "name": "Nexy",
+      "name": "Nexy Assistant",
       "url": "https://funteknoloji.com/nexy",
-      "description": "AI-powered smart business assistant streamlining daily workflows and productivity.",
+      "description": "AI-powered smart business assistant streamlining daily workflows and team productivity.",
       "language": "TypeScript",
       "tags": ["AI", "Workflows", "Web"]
+    },
+    {
+      "name": "Fun Teknoloji Website",
+      "url": "https://funteknoloji.com",
+      "description": "Official corporate website introducing Fun Teknoloji, products, and TR/EN docs hub.",
+      "language": "HTML5",
+      "tags": ["HTML5", "CSS3", "Supabase"]
+    },
+    {
+      "name": "FunBot & Community",
+      "url": "https://discord.com/invite/f8K8FuZRTX",
+      "description": "Automated Discord community bot and management dashboard powering ecosystem support.",
+      "language": "TypeScript",
+      "tags": ["Discord.js", "Express", "React"]
     }
   ],
   "links": [
     {
-      "label": "Website",
-      "handle": "funteknoloji.com",
+      "label": "Portfolio",
+      "handle": "muhammederbay.funteknoloji.com",
       "url": "https://muhammederbay.funteknoloji.com/",
       "icon": "website"
+    },
+    {
+      "label": "Fun Teknoloji",
+      "handle": "funteknoloji.com",
+      "url": "https://funteknoloji.com",
+      "icon": "rocket"
     },
     {
       "label": "GitHub",
@@ -89,6 +137,24 @@
       "handle": "in/muh-erbay",
       "url": "https://www.linkedin.com/in/muh-erbay",
       "icon": "linkedin"
+    },
+    {
+      "label": "X",
+      "handle": "@Muh5895",
+      "url": "https://x.com/Muh5895",
+      "icon": "x"
+    },
+    {
+      "label": "Discord",
+      "handle": "Fun Community",
+      "url": "https://discord.com/invite/f8K8FuZRTX",
+      "icon": "discord"
+    },
+    {
+      "label": "Instagram",
+      "handle": "@funteknoloji",
+      "url": "https://www.instagram.com/funteknoloji",
+      "icon": "instagram"
     },
     {
       "label": "Email",
