@@ -76,32 +76,26 @@
   
     <text x="34" y="42" font-size="13" font-weight="700" fill="#7A5E5A">STATS // github activity</text>
     
-    <g transform="translate(504, 25)">
-      <rect width="96" height="22" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1" />
-      <rect x="8" y="8" width="6" height="6" rx="1.5" fill="#E1141A" />
-      <text x="20" y="15" font-size="10.5" font-weight="600" fill="#7A5E5A">Sample data</text>
-    </g>
-  
     <line x1="40" y1="264" x2="590" y2="264" stroke="#EAD3CC" stroke-width="1.5" />
     
-        <rect class="drop" style="--d:0.180s" x="78" y="246" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.235s" x="78" y="228" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.290s" x="78" y="210" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.345s" x="78" y="192" width="42" height="14" rx="3.5" fill="#F08A80" /><rect class="drop" style="--d:0.400s" x="78" y="174" width="42" height="14" rx="3.5" fill="#F08A80" /><rect class="drop" style="--d:0.455s" x="78" y="156" width="42" height="14" rx="3.5" fill="#E1141A" /><rect class="drop" style="--d:0.510s" x="78" y="138" width="42" height="14" rx="3.5" fill="#E1141A" /><rect class="drop" style="--d:0.565s" x="78" y="120" width="42" height="14" rx="3.5" fill="#E1141A" />
-        <text class="fade" style="--d:0.690s" x="99" y="108" font-size="16" font-weight="700" text-anchor="middle" fill="#1E0B0C">418</text>
+        <rect class="drop" style="--d:0.180s" x="78" y="246" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.235s" x="78" y="228" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.290s" x="78" y="210" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.345s" x="78" y="192" width="42" height="14" rx="3.5" fill="#F08A80" /><rect class="drop" style="--d:0.400s" x="78" y="174" width="42" height="14" rx="3.5" fill="#F08A80" />
+        <text class="fade" style="--d:0.525s" x="99" y="162" font-size="16" font-weight="700" text-anchor="middle" fill="#1E0B0C">47</text>
         <text x="99" y="294" font-size="12.5" font-weight="600" text-anchor="middle" fill="#7A5E5A">Commits</text>
       
-        <rect class="drop" style="--d:0.300s" x="186" y="246" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.355s" x="186" y="228" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.410s" x="186" y="210" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.465s" x="186" y="192" width="42" height="14" rx="3.5" fill="#F08A80" /><rect class="drop" style="--d:0.520s" x="186" y="174" width="42" height="14" rx="3.5" fill="#F08A80" />
-        <text class="fade" style="--d:0.645s" x="207" y="162" font-size="16" font-weight="700" text-anchor="middle" fill="#1E0B0C">24</text>
+        <rect class="drop" style="--d:0.300s" x="186" y="246" width="42" height="14" rx="3.5" fill="#F1E2DD" />
+        <text class="fade" style="--d:0.425s" x="207" y="234" font-size="16" font-weight="700" text-anchor="middle" fill="#1E0B0C">0</text>
         <text x="207" y="294" font-size="12.5" font-weight="600" text-anchor="middle" fill="#7A5E5A">PRs</text>
       
-        <rect class="drop" style="--d:0.420s" x="294" y="246" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.475s" x="294" y="228" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.530s" x="294" y="210" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.585s" x="294" y="192" width="42" height="14" rx="3.5" fill="#F08A80" />
-        <text class="fade" style="--d:0.710s" x="315" y="180" font-size="16" font-weight="700" text-anchor="middle" fill="#1E0B0C">14</text>
+        <rect class="drop" style="--d:0.420s" x="294" y="246" width="42" height="14" rx="3.5" fill="#F1E2DD" />
+        <text class="fade" style="--d:0.545s" x="315" y="234" font-size="16" font-weight="700" text-anchor="middle" fill="#1E0B0C">0</text>
         <text x="315" y="294" font-size="12.5" font-weight="600" text-anchor="middle" fill="#7A5E5A">Issues</text>
       
-        <rect class="drop" style="--d:0.540s" x="402" y="246" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.595s" x="402" y="228" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.650s" x="402" y="210" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.705s" x="402" y="192" width="42" height="14" rx="3.5" fill="#F08A80" />
-        <text class="fade" style="--d:0.830s" x="423" y="180" font-size="16" font-weight="700" text-anchor="middle" fill="#1E0B0C">19</text>
+        <rect class="drop" style="--d:0.540s" x="402" y="246" width="42" height="14" rx="3.5" fill="#F1E2DD" />
+        <text class="fade" style="--d:0.665s" x="423" y="234" font-size="16" font-weight="700" text-anchor="middle" fill="#1E0B0C">0</text>
         <text x="423" y="294" font-size="12.5" font-weight="600" text-anchor="middle" fill="#7A5E5A">Stars</text>
       
-        <rect class="drop" style="--d:0.660s" x="510" y="246" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.715s" x="510" y="228" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.770s" x="510" y="210" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.825s" x="510" y="192" width="42" height="14" rx="3.5" fill="#F08A80" />
-        <text class="fade" style="--d:0.950s" x="531" y="180" font-size="16" font-weight="700" text-anchor="middle" fill="#1E0B0C">12</text>
+        <rect class="drop" style="--d:0.660s" x="510" y="246" width="42" height="14" rx="3.5" fill="#F7C6BF" /><rect class="drop" style="--d:0.715s" x="510" y="228" width="42" height="14" rx="3.5" fill="#F7C6BF" />
+        <text class="fade" style="--d:0.840s" x="531" y="216" font-size="16" font-weight="700" text-anchor="middle" fill="#1E0B0C">2</text>
         <text x="531" y="294" font-size="12.5" font-weight="600" text-anchor="middle" fill="#7A5E5A">Repos</text>
       
   
