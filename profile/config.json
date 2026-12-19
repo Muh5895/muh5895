@@ -1,0 +1,100 @@
+{
+  "username": "Muh5895",
+  "headerName": "MUHAMMED",
+  "role": "Founder & CEO @ Fun Teknoloji • Web, Android & Desktop",
+  "location": "Türkiye",
+  "avatar": "profile/avatar.jpg",
+  "theme": "red",
+  "about": [
+    {
+      "message": "feat(funid): unified account platform across Web, Android & PC",
+      "date": "today"
+    },
+    {
+      "message": "feat(quakesafe): live Kandilli tracking & emergency coordination",
+      "date": "this week"
+    },
+    {
+      "message": "ship(funapi): keyless developer endpoints & Nexy AI workflows",
+      "date": "last month"
+    },
+    {
+      "message": "init(funteknoloji): started building on GitHub & Fun ecosystem",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "Kotlin", "icon": "kotlin" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Compose", "icon": "jetpackcompose" },
+    { "name": "Tailwind", "icon": "tailwindcss" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Express", "icon": "express" },
+    { "name": "Supabase", "icon": "supabase" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "TanStack", "icon": "tanstack" },
+    { "name": "Vite", "icon": "vite" },
+    { "name": "Framer", "icon": "framer" },
+    { "name": "Better Auth", "icon": "betterauth" },
+    { "name": "Discord.js", "icon": "discorddotjs" },
+    { "name": "Git", "icon": "git" }
+  ],
+  "projects": [
+    {
+      "name": "FunID",
+      "url": "https://account.funteknoloji.com",
+      "description": "Centralized identity and account platform across Web, Android, and Windows.",
+      "language": "Kotlin",
+      "tags": ["React 19", "Compose", "Supabase"]
+    },
+    {
+      "name": "QuakeSafe",
+      "url": "https://quakesafe.funteknoloji.com",
+      "description": "Free disaster safety platform with live earthquake tracking and family sync.",
+      "language": "TypeScript",
+      "tags": ["React", "Kotlin", "Vite"]
+    },
+    {
+      "name": "FunApi",
+      "url": "https://api.funteknoloji.com",
+      "description": "High-speed, API-keyless developer service for network and utility endpoints.",
+      "language": "TypeScript",
+      "tags": ["Express", "React 19", "REST"]
+    },
+    {
+      "name": "Nexy",
+      "url": "https://funteknoloji.com/nexy",
+      "description": "AI-powered smart business assistant streamlining daily workflows and productivity.",
+      "language": "TypeScript",
+      "tags": ["AI", "Workflows", "Web"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "handle": "funteknoloji.com",
+      "url": "https://muhammederbay.funteknoloji.com/",
+      "icon": "website"
+    },
+    {
+      "label": "GitHub",
+      "handle": "@Muh5895",
+      "url": "https://github.com/Muh5895",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "in/muh-erbay",
+      "url": "https://www.linkedin.com/in/muh-erbay",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "muhammed@funteknoloji.com",
+      "url": "mailto:muhammed@funteknoloji.com",
+      "icon": "email"
+    }
+  ]
+}
