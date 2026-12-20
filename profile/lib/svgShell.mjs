@@ -46,23 +46,25 @@ export function wrapText(text, maxChars = 64, maxLines = 2) {
   return lines;
 }
 
-export function formatShortDate(iso) {
+export function formatShortDate(iso, locale = 'en') {
   if (!iso) return '—';
   const [y, m, d] = iso.split('-');
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const months =
+    locale === 'tr'
+      ? ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara']
+      : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const month = months[Math.max(0, Math.min(11, Number(m) - 1))] || m;
-  return `${month} ${Number(d)}, ${y}`;
+  return locale === 'tr' ? `${Number(d)} ${month} ${y}` : `${month} ${Number(d)}, ${y}`;
 }
 
-export function renderSampleBadge(pal, x, y) {
-  const label = 'Sample data';
-  const w = 96;
+export function renderSampleBadge(pal, x, y, label = 'Sample data') {
+  const w = Math.max(92, label.length * 7.2 + 28);
   const h = 22;
   return `
     <g transform="translate(${x - w}, ${y})">
       <rect width="${w}" height="${h}" rx="6" fill="${pal.badgeBg}" stroke="${pal.border}" stroke-width="1" />
       <rect x="8" y="8" width="6" height="6" rx="1.5" fill="${pal.squares[3]}" />
-      <text x="20" y="15" font-size="10.5" font-weight="600" fill="${pal.muted}">${label}</text>
+      <text x="20" y="15" font-size="10.5" font-weight="600" fill="${pal.muted}">${escapeXml(label)}</text>
     </g>
   `;
 }

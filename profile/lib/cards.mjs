@@ -3,6 +3,63 @@ import { renderIconSvg } from './icons.mjs';
 import { buildNamePixelGrid } from './pixelFont.mjs';
 import { escapeXml, formatShortDate, renderSampleBadge, shortHash, wrapSvg, wrapText } from './svgShell.mjs';
 
+const UI = {
+  en: {
+    headerSub: 'Contribution-square profile • auto-updated daily via GitHub Actions',
+    less: 'Less',
+    more: 'More',
+    aboutTitle: 'ABOUT // git log --graph --oneline',
+    stackTitle: (n) => `STACK // ${n} tools & technologies`,
+    statsTitle: 'STATS // github activity',
+    statsLabels: ['Commits', 'PRs', 'Issues', 'Stars', 'Repos'],
+    sampleData: 'Sample data',
+    langTitle: 'LANGUAGES // 100 squares (1% each)',
+    otherLang: 'Other',
+    streakTitle: 'STREAK // 52-week contribution graph',
+    totalContrib: 'TOTAL CONTRIBUTIONS',
+    pastYear: 'Past 12 months',
+    currentStreak: 'CURRENT STREAK',
+    noActiveStreak: 'No active streak',
+    longestStreak: 'LONGEST STREAK',
+    day: 'day',
+    days: 'days',
+    longestLegend: 'Longest streak days',
+    ecosystemTitle: 'ECOSYSTEM // multi-platform architecture (Web • Android • Windows Desktop)',
+    projectsHeading: 'PROJECTS // featured builds',
+    footerStatus: 'Everything up-to-date',
+    footerSub: 'rendered with Node.js SVG cards',
+  },
+  tr: {
+    headerSub: 'Katkı kareleriyle profil • GitHub Actions ile her gün güncellenir',
+    less: 'Az',
+    more: 'Çok',
+    aboutTitle: 'HAKKIMDA // git log --graph --oneline',
+    stackTitle: (n) => `TEKNOLOJİ YIĞINI // ${n} araç ve teknoloji`,
+    statsTitle: 'İSTATİSTİKLER // github aktivitesi',
+    statsLabels: ['Commit', 'PR', 'Sorun', 'Yıldız', 'Repo'],
+    sampleData: 'Örnek veri',
+    langTitle: 'DİLLER // 100 kare (her biri %1)',
+    otherLang: 'Diğer',
+    streakTitle: 'SERİ // 52 haftalık katkı grafiği',
+    totalContrib: 'TOPLAM KATKI',
+    pastYear: 'Son 12 ay',
+    currentStreak: 'MEVCUT SERİ',
+    noActiveStreak: 'Aktif seri yok',
+    longestStreak: 'EN UZUN SERİ',
+    day: 'gün',
+    days: 'gün',
+    longestLegend: 'En uzun seri günleri',
+    ecosystemTitle: 'EKOSİSTEM // çoklu platform mimarisi (Web • Android • Windows Masaüstü)',
+    projectsHeading: 'PROJELER // öne çıkan çalışmalar',
+    footerStatus: 'Her şey güncel',
+    footerSub: 'Node.js SVG kartları ile üretildi',
+  },
+};
+
+function ui(locale) {
+  return UI[locale] || UI.en;
+}
+
 function seededUnit(n) {
   const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
   return x - Math.floor(x);
@@ -34,7 +91,7 @@ function computeStreaks(days) {
   let current = { length: 0, start: null, end: null };
   let idx = days.length - 1;
   if (idx >= 0 && (days[idx].contributionCount || 0) === 0) {
-    idx -= 1; // Today may have 0 commits yet; check streak up to yesterday.
+    idx -= 1;
   }
   while (idx >= 0 && (days[idx].contributionCount || 0) > 0) {
     if (current.length === 0) current.end = days[idx].date;
@@ -46,14 +103,14 @@ function computeStreaks(days) {
   return { longest, current };
 }
 
-function allocateHundredSquares(languages) {
+function allocateHundredSquares(languages, otherLabel = 'Other') {
   if (!languages.length) {
     return [{ name: 'TypeScript', pct: 100 }];
   }
   const total = languages.reduce((s, l) => s + l.size, 0) || 1;
   const top = languages.slice(0, 5);
   const restSize = languages.slice(5).reduce((s, l) => s + l.size, 0);
-  const items = restSize > 0 ? [...top, { name: 'Other', size: restSize }] : top;
+  const items = restSize > 0 ? [...top, { name: otherLabel, size: restSize }] : top;
 
   const raw = items.map((item) => {
     const exact = (item.size / total) * 100;
@@ -70,11 +127,11 @@ function allocateHundredSquares(languages) {
   return raw.filter((r) => r.floor > 0).map((r) => ({ name: r.name, pct: r.floor }));
 }
 
-export function renderHeaderCard(config, portraitGrid, pal, fontCss) {
+export function renderHeaderCard(config, portraitGrid, pal, fontCss, locale = 'en') {
+  const t = ui(locale);
   const width = 1280;
   const height = 420;
 
-  // 40x40 portrait on left
   const pCells = [];
   const pStartX = 46;
   const pStartY = 50;
@@ -99,7 +156,6 @@ export function renderHeaderCard(config, portraitGrid, pal, fontCss) {
     }
   }
 
-  // 5x7 pixel font name grid on right
   const { rows, cols, grid } = buildNamePixelGrid(config.headerName, 2, 2);
   const nStartX = 408;
   const nStartY = 48;
@@ -172,6 +228,8 @@ export function renderHeaderCard(config, portraitGrid, pal, fontCss) {
     .map((sq, i) => `<rect x="${1146 + i * 16}" y="352" width="12" height="12" rx="2.5" fill="${sq}" />`)
     .join('');
 
+  const roleSize = config.role.length > 56 ? 17.5 : 19;
+
   const body = `
     <rect x="38" y="42" width="334" height="334" rx="14" fill="${pal.surface}" stroke="${pal.border}" stroke-width="1" />
     ${pCells.join('')}
@@ -182,7 +240,7 @@ export function renderHeaderCard(config, portraitGrid, pal, fontCss) {
     ${nameLitCells.join('')}
     ${nameSweepCells.join('')}
 
-    <text class="fade" style="--d:0.95s" x="408" y="272" font-size="19" font-weight="700" fill="${pal.text}">${escapeXml(config.role)}</text>
+    <text class="fade" style="--d:0.95s" x="408" y="272" font-size="${roleSize}" font-weight="700" fill="${pal.text}">${escapeXml(config.role)}</text>
 
     <g class="fade" style="--d:1.1s">
       <rect x="408" y="294" width="124" height="30" rx="8" fill="${pal.surface}" stroke="${pal.border}" stroke-width="1" />
@@ -193,10 +251,10 @@ export function renderHeaderCard(config, portraitGrid, pal, fontCss) {
       <text x="601" y="314" font-size="13" font-weight="600" text-anchor="middle" fill="${pal.muted}">${escapeXml(config.location)}</text>
     </g>
 
-    <text class="fade" style="--d:1.25s" x="408" y="362" font-size="12" fill="${pal.muted}">Contribution-square profile • auto-updated daily via GitHub Actions</text>
-    <text x="1104" y="362" font-size="11" fill="${pal.muted}">Less</text>
+    <text class="fade" style="--d:1.25s" x="408" y="362" font-size="12" fill="${pal.muted}">${escapeXml(t.headerSub)}</text>
+    <text x="1136" y="362" font-size="11" text-anchor="end" fill="${pal.muted}">${escapeXml(t.less)}</text>
     ${legendSquares}
-    <text x="1232" y="362" font-size="11" fill="${pal.muted}">More</text>
+    <text x="1232" y="362" font-size="11" fill="${pal.muted}">${escapeXml(t.more)}</text>
   `;
 
   return {
@@ -213,7 +271,8 @@ export function renderHeaderCard(config, portraitGrid, pal, fontCss) {
   };
 }
 
-export function renderAboutCard(config, pal, fontCss) {
+export function renderAboutCard(config, pal, fontCss, locale = 'en') {
+  const t = ui(locale);
   const width = 1280;
   const height = 276;
   const commits = config.about.slice(0, 4);
@@ -260,7 +319,7 @@ export function renderAboutCard(config, pal, fontCss) {
     .join('');
 
   const body = `
-    <text x="40" y="44" font-size="13" font-weight="700" fill="${pal.muted}">ABOUT // git log --graph --oneline</text>
+    <text x="40" y="44" font-size="13" font-weight="700" fill="${pal.muted}">${escapeXml(t.aboutTitle)}</text>
     <line class="branchLine" x1="64" y1="88" x2="64" y2="${92 + (commits.length - 1) * 46}" stroke="${pal.squares[2]}" stroke-width="2.5" stroke-linecap="round" />
     ${rows}
   `;
@@ -270,7 +329,7 @@ export function renderAboutCard(config, pal, fontCss) {
     svg: wrapSvg({
       width,
       height,
-      title: 'About — git log',
+      title: t.aboutTitle,
       pal,
       fontCss,
       extraCss,
@@ -279,7 +338,8 @@ export function renderAboutCard(config, pal, fontCss) {
   };
 }
 
-export function renderStackCard(config, pal, fontCss) {
+export function renderStackCard(config, pal, fontCss, locale = 'en') {
+  const t = ui(locale);
   const width = 1280;
   const tools = config.stack.slice(0, 24);
   const cols = 8;
@@ -316,7 +376,7 @@ export function renderStackCard(config, pal, fontCss) {
     .join('');
 
   const body = `
-    <text x="40" y="42" font-size="13" font-weight="700" fill="${pal.muted}">STACK // ${tools.length} tools &amp; technologies</text>
+    <text x="40" y="42" font-size="13" font-weight="700" fill="${pal.muted}">${escapeXml(t.stackTitle(tools.length))}</text>
     ${tiles}
   `;
 
@@ -325,7 +385,7 @@ export function renderStackCard(config, pal, fontCss) {
     svg: wrapSvg({
       width,
       height,
-      title: 'Tech Stack',
+      title: t.stackTitle(tools.length),
       pal,
       fontCss,
       body,
@@ -333,16 +393,17 @@ export function renderStackCard(config, pal, fontCss) {
   };
 }
 
-export function renderStatsCard(config, data, pal, fontCss) {
+export function renderStatsCard(config, data, pal, fontCss, locale = 'en') {
+  const t = ui(locale);
   const width = 630;
   const height = 340;
 
   const metrics = [
-    { label: 'Commits', value: data.stats.commits },
-    { label: 'PRs', value: data.stats.prs },
-    { label: 'Issues', value: data.stats.issues },
-    { label: 'Stars', value: data.stats.stars },
-    { label: 'Repos', value: data.stats.repos },
+    { label: t.statsLabels[0], value: data.stats.commits },
+    { label: t.statsLabels[1], value: data.stats.prs },
+    { label: t.statsLabels[2], value: data.stats.issues },
+    { label: t.statsLabels[3], value: data.stats.stars },
+    { label: t.statsLabels[4], value: data.stats.repos },
   ];
 
   const maxVal = Math.max(1000, ...metrics.map((m) => m.value)) * 1.25;
@@ -381,14 +442,14 @@ export function renderStatsCard(config, data, pal, fontCss) {
       return `
         ${rects.join('')}
         <text class="fade" style="--d:${numDelay}s" x="${cx}" y="${topY}" font-size="16" font-weight="700" text-anchor="middle" fill="${pal.text}">${m.value.toLocaleString('en-US')}</text>
-        <text x="${cx}" y="294" font-size="12.5" font-weight="600" text-anchor="middle" fill="${pal.muted}">${m.label}</text>
+        <text x="${cx}" y="294" font-size="12.5" font-weight="600" text-anchor="middle" fill="${pal.muted}">${escapeXml(m.label)}</text>
       `;
     })
     .join('');
 
   const body = `
-    <text x="34" y="42" font-size="13" font-weight="700" fill="${pal.muted}">STATS // github activity</text>
-    ${data.isSample ? renderSampleBadge(pal, width - 30, 25) : ''}
+    <text x="34" y="42" font-size="13" font-weight="700" fill="${pal.muted}">${escapeXml(t.statsTitle)}</text>
+    ${data.isSample ? renderSampleBadge(pal, width - 30, 25, t.sampleData) : ''}
     <line x1="40" y1="${baseY}" x2="${width - 40}" y2="${baseY}" stroke="${pal.border}" stroke-width="1.5" />
     ${towers}
   `;
@@ -398,7 +459,7 @@ export function renderStatsCard(config, data, pal, fontCss) {
     svg: wrapSvg({
       width,
       height,
-      title: 'GitHub Stats',
+      title: t.statsTitle,
       pal,
       fontCss,
       body,
@@ -406,11 +467,11 @@ export function renderStatsCard(config, data, pal, fontCss) {
   };
 }
 
-export function renderLanguagesCard(config, data, pal, fontCss) {
+export function renderLanguagesCard(config, data, pal, fontCss, locale = 'en') {
+  const t = ui(locale);
   const width = 630;
   const height = 340;
-  const slices = allocateHundredSquares(data.languages);
-
+  const slices = allocateHundredSquares(data.languages, t.otherLang);
   const langSwatches = pal.langSwatches;
 
   const flatColors = [];
@@ -445,12 +506,13 @@ export function renderLanguagesCard(config, data, pal, fontCss) {
       const color = langSwatches[idx % langSwatches.length];
       const delay = (0.25 + idx * 0.1).toFixed(2);
       const barW = Math.max(8, Math.round((s.pct / 100) * 290));
+      const pctText = locale === 'tr' ? `%${s.pct}` : `${s.pct}%`;
 
       return `
         <g class="fade" style="--d:${delay}s">
           <rect x="292" y="${y - 12}" width="14" height="14" rx="3.5" fill="${color}" />
           <text x="316" y="${y}" font-size="13.5" font-weight="700" fill="${pal.text}">${escapeXml(s.name)}</text>
-          <text x="592" y="${y}" font-size="13.5" font-weight="700" text-anchor="end" fill="${pal.muted}">${s.pct}%</text>
+          <text x="592" y="${y}" font-size="13.5" font-weight="700" text-anchor="end" fill="${pal.muted}">${pctText}</text>
           <rect x="292" y="${y + 8}" width="300" height="4" rx="2" fill="${pal.squares[0]}" />
           <rect x="292" y="${y + 8}" width="${barW}" height="4" rx="2" fill="${color}" />
         </g>
@@ -459,8 +521,8 @@ export function renderLanguagesCard(config, data, pal, fontCss) {
     .join('');
 
   const body = `
-    <text x="34" y="42" font-size="13" font-weight="700" fill="${pal.muted}">LANGUAGES // 100 squares (1% each)</text>
-    ${data.isSample ? renderSampleBadge(pal, width - 30, 25) : ''}
+    <text x="34" y="42" font-size="13" font-weight="700" fill="${pal.muted}">${escapeXml(t.langTitle)}</text>
+    ${data.isSample ? renderSampleBadge(pal, width - 30, 25, t.sampleData) : ''}
     ${gridSquares.join('')}
     ${legendRows}
   `;
@@ -470,7 +532,7 @@ export function renderLanguagesCard(config, data, pal, fontCss) {
     svg: wrapSvg({
       width,
       height,
-      title: 'Top Languages',
+      title: t.langTitle,
       pal,
       fontCss,
       body,
@@ -478,7 +540,8 @@ export function renderLanguagesCard(config, data, pal, fontCss) {
   };
 }
 
-export function renderStreakCard(config, data, pal, fontCss) {
+export function renderStreakCard(config, data, pal, fontCss, locale = 'en') {
+  const t = ui(locale);
   const width = 1280;
   const height = 286;
   const weeks = (data.calendar.weeks || []).slice(-53);
@@ -521,23 +584,26 @@ export function renderStreakCard(config, data, pal, fontCss) {
     });
   });
 
+  const fmtRange = (a, b) => `${formatShortDate(a, locale)} – ${formatShortDate(b, locale)}`;
+  const unitFor = (n) => (n === 1 ? t.day : t.days);
+
   const statBoxes = [
     {
-      title: 'TOTAL CONTRIBUTIONS',
+      title: t.totalContrib,
       value: `${(data.calendar.totalContributions || 0).toLocaleString('en-US')}`,
-      sub: days.length ? `${formatShortDate(days[0].date)} – ${formatShortDate(days[days.length - 1].date)}` : 'Past 12 months',
+      sub: days.length ? fmtRange(days[0].date, days[days.length - 1].date) : t.pastYear,
       highlight: false,
     },
     {
-      title: 'CURRENT STREAK',
-      value: `${current.length} ${current.length === 1 ? 'day' : 'days'}`,
-      sub: current.length ? `${formatShortDate(current.start)} – ${formatShortDate(current.end)}` : 'No active streak',
+      title: t.currentStreak,
+      value: `${current.length} ${unitFor(current.length)}`,
+      sub: current.length ? fmtRange(current.start, current.end) : t.noActiveStreak,
       highlight: false,
     },
     {
-      title: 'LONGEST STREAK',
-      value: `${longest.length} ${longest.length === 1 ? 'day' : 'days'}`,
-      sub: longest.length ? `${formatShortDate(longest.start)} – ${formatShortDate(longest.end)}` : '—',
+      title: t.longestStreak,
+      value: `${longest.length} ${unitFor(longest.length)}`,
+      sub: longest.length ? fmtRange(longest.start, longest.end) : '—',
       highlight: true,
     },
   ];
@@ -551,8 +617,8 @@ export function renderStreakCard(config, data, pal, fontCss) {
         <g transform="translate(918, ${y})">
           <g class="fade" style="--d:${delay}s">
             <rect width="322" height="56" rx="10" fill="${pal.surface}" stroke="${borderColor}" stroke-width="${box.highlight ? 1.5 : 1}" />
-            <text x="16" y="21" font-size="10.5" font-weight="700" fill="${pal.muted}">${box.title}</text>
-            <text x="16" y="42" font-size="12" fill="${pal.muted}">${escapeXml(box.sub)}</text>
+            <text x="16" y="21" font-size="10.5" font-weight="700" fill="${pal.muted}">${escapeXml(box.title)}</text>
+            <text x="16" y="42" font-size="11.5" fill="${pal.muted}">${escapeXml(box.sub)}</text>
             <text x="306" y="36" font-size="19" font-weight="700" text-anchor="end" fill="${box.highlight ? pal.squares[pal.mode === 'dark' ? 4 : 3] : pal.text}">${escapeXml(box.value)}</text>
           </g>
         </g>
@@ -561,20 +627,20 @@ export function renderStreakCard(config, data, pal, fontCss) {
     .join('');
 
   const legend = pal.squares
-    .map((sq, i) => `<rect x="${80 + i * 16}" y="220" width="12" height="12" rx="2.5" fill="${sq}" />`)
+    .map((sq, i) => `<rect x="${74 + i * 16}" y="220" width="12" height="12" rx="2.5" fill="${sq}" />`)
     .join('');
 
   const body = `
-    <text x="40" y="42" font-size="13" font-weight="700" fill="${pal.muted}">STREAK // 52-week contribution graph</text>
-    ${data.isSample ? renderSampleBadge(pal, 888, 25) : ''}
+    <text x="40" y="42" font-size="13" font-weight="700" fill="${pal.muted}">${escapeXml(t.streakTitle)}</text>
+    ${data.isSample ? renderSampleBadge(pal, 888, 25, t.sampleData) : ''}
     ${baseSquares.join('')}
     ${streakSquares.join('')}
     ${panels}
-    <text x="40" y="230" font-size="11" fill="${pal.muted}">Less</text>
+    <text x="40" y="230" font-size="11" fill="${pal.muted}">${escapeXml(t.less)}</text>
     ${legend}
-    <text x="166" y="230" font-size="11" fill="${pal.muted}">More</text>
-    <rect x="242" y="220" width="12" height="12" rx="2.5" fill="${pal.highlight}" stroke="${pal.text}" stroke-width="1" />
-    <text x="262" y="230" font-size="11" fill="${pal.muted}">Longest streak days</text>
+    <text x="160" y="230" font-size="11" fill="${pal.muted}">${escapeXml(t.more)}</text>
+    <rect x="228" y="220" width="12" height="12" rx="2.5" fill="${pal.highlight}" stroke="${pal.text}" stroke-width="1" />
+    <text x="248" y="230" font-size="11" fill="${pal.muted}">${escapeXml(t.longestLegend)}</text>
   `;
 
   return {
@@ -582,7 +648,7 @@ export function renderStreakCard(config, data, pal, fontCss) {
     svg: wrapSvg({
       width,
       height,
-      title: 'Contribution Streak',
+      title: t.streakTitle,
       pal,
       fontCss,
       body,
@@ -590,7 +656,54 @@ export function renderStreakCard(config, data, pal, fontCss) {
   };
 }
 
-export function renderProjectsHeadingCard(pal, fontCss) {
+export function renderEcosystemCard(config, pal, fontCss, locale = 'en') {
+  const t = ui(locale);
+  const width = 1280;
+  const rows = config.ecosystem || [];
+  const startY = 66;
+  const rowH = 52;
+  const gap = 12;
+  const height = startY + rows.length * rowH + Math.max(0, rows.length - 1) * gap + 28;
+
+  const rowsSvg = rows
+    .map((item, idx) => {
+      const y = startY + idx * (rowH + gap);
+      const delay = (0.12 + idx * 0.14).toFixed(2);
+      const accent = pal.squares[1 + (idx % 4)];
+      return `
+        <g transform="translate(40, ${y})">
+          <g class="fade" style="--d:${delay}s">
+            <rect width="1200" height="${rowH}" rx="10" fill="${pal.surface}" stroke="${pal.border}" stroke-width="1" />
+            <rect x="16" y="19" width="14" height="14" rx="3.5" fill="${accent}" />
+            <text x="42" y="31" font-size="13.5" font-weight="700" fill="${pal.text}">${escapeXml(item.platform)}</text>
+            <text x="230" y="31" font-size="13" font-weight="600" fill="${pal.text}">${escapeXml(item.products)}</text>
+            <text x="1182" y="31" font-size="12" text-anchor="end" fill="${pal.muted}">${escapeXml(item.stack)}</text>
+          </g>
+        </g>
+      `;
+    })
+    .join('');
+
+  const body = `
+    <text x="40" y="42" font-size="13" font-weight="700" fill="${pal.muted}">${escapeXml(t.ecosystemTitle)}</text>
+    ${rowsSvg}
+  `;
+
+  return {
+    name: 'ecosystem',
+    svg: wrapSvg({
+      width,
+      height,
+      title: t.ecosystemTitle,
+      pal,
+      fontCss,
+      body,
+    }),
+  };
+}
+
+export function renderProjectsHeadingCard(pal, fontCss, locale = 'en') {
+  const t = ui(locale);
   const width = 1280;
   const height = 72;
   const dots = Array.from({ length: 12 }, (_, i) => {
@@ -601,7 +714,7 @@ export function renderProjectsHeadingCard(pal, fontCss) {
 
   const body = `
     <rect x="40" y="27" width="14" height="14" rx="3.5" fill="${pal.squares[3]}" />
-    <text x="66" y="40" font-size="15" font-weight="700" fill="${pal.text}">PROJECTS // featured builds</text>
+    <text x="66" y="40" font-size="15" font-weight="700" fill="${pal.text}">${escapeXml(t.projectsHeading)}</text>
     ${dots}
   `;
 
@@ -610,7 +723,7 @@ export function renderProjectsHeadingCard(pal, fontCss) {
     svg: wrapSvg({
       width,
       height,
-      title: 'Featured Projects',
+      title: t.projectsHeading,
       pal,
       fontCss,
       body,
@@ -680,51 +793,6 @@ export function renderProjectCard(project, index, pal, fontCss) {
   };
 }
 
-export function renderEcosystemCard(config, pal, fontCss) {
-  const width = 1280;
-  const rows = config.ecosystem || [];
-  const startY = 66;
-  const rowH = 52;
-  const gap = 12;
-  const height = startY + rows.length * rowH + Math.max(0, rows.length - 1) * gap + 28;
-
-  const rowsSvg = rows
-    .map((item, idx) => {
-      const y = startY + idx * (rowH + gap);
-      const delay = (0.12 + idx * 0.14).toFixed(2);
-      const accent = pal.squares[1 + (idx % 4)];
-      return `
-        <g transform="translate(40, ${y})">
-          <g class="fade" style="--d:${delay}s">
-            <rect width="1200" height="${rowH}" rx="10" fill="${pal.surface}" stroke="${pal.border}" stroke-width="1" />
-            <rect x="16" y="19" width="14" height="14" rx="3.5" fill="${accent}" />
-            <text x="42" y="31" font-size="13.5" font-weight="700" fill="${pal.text}">${escapeXml(item.platform)}</text>
-            <text x="230" y="31" font-size="13" font-weight="600" fill="${pal.text}">${escapeXml(item.products)}</text>
-            <text x="1182" y="31" font-size="12" text-anchor="end" fill="${pal.muted}">${escapeXml(item.stack)}</text>
-          </g>
-        </g>
-      `;
-    })
-    .join('');
-
-  const body = `
-    <text x="40" y="42" font-size="13" font-weight="700" fill="${pal.muted}">ECOSYSTEM // multi-platform architecture (Web • Android • Windows Desktop)</text>
-    ${rowsSvg}
-  `;
-
-  return {
-    name: 'ecosystem',
-    svg: wrapSvg({
-      width,
-      height,
-      title: 'Multi-Platform Architecture',
-      pal,
-      fontCss,
-      body,
-    }),
-  };
-}
-
 export function renderLinkCard(link, index, pal, fontCss) {
   const width = 300;
   const height = 96;
@@ -762,7 +830,8 @@ export function renderLinkCard(link, index, pal, fontCss) {
   };
 }
 
-export function renderFooterCard(config, pal, fontCss) {
+export function renderFooterCard(config, pal, fontCss, locale = 'en') {
+  const t = ui(locale);
   const width = 1280;
   const height = 116;
 
@@ -779,8 +848,8 @@ export function renderFooterCard(config, pal, fontCss) {
   const body = `
     <text class="fade" style="--d:0.1s" x="40" y="55" font-size="16" font-weight="700" fill="${pal.text}">$ git push origin main</text>
     ${barSquares}
-    <text class="fade" style="--d:1.95s" x="1238" y="55" font-size="15" font-weight="700" text-anchor="end" fill="${pal.squares[pal.mode === 'dark' ? 4 : 3]}">Everything up-to-date</text>
-    <text x="40" y="88" font-size="11.5" fill="${pal.muted}">@${escapeXml(config.username)} • rendered with Node.js SVG cards</text>
+    <text class="fade" style="--d:1.95s" x="1238" y="55" font-size="15" font-weight="700" text-anchor="end" fill="${pal.squares[pal.mode === 'dark' ? 4 : 3]}">${escapeXml(t.footerStatus)}</text>
+    <text x="40" y="88" font-size="11.5" fill="${pal.muted}">@${escapeXml(config.username)} • ${escapeXml(t.footerSub)}</text>
     <text x="1238" y="88" font-size="11.5" text-anchor="end" fill="${pal.muted}">profile/config.json</text>
   `;
 
@@ -789,7 +858,7 @@ export function renderFooterCard(config, pal, fontCss) {
     svg: wrapSvg({
       width,
       height,
-      title: 'git push origin main — Everything up-to-date',
+      title: `git push origin main — ${t.footerStatus}`,
       pal,
       fontCss,
       body,

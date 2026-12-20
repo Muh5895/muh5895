@@ -25,7 +25,6 @@ const rootDir = path.resolve(__dirname, '..');
 const configPath = path.join(__dirname, 'config.json');
 const dataPath = path.join(__dirname, 'data', 'github.json');
 const cardsDir = path.join(__dirname, 'cards');
-const readmePath = path.join(rootDir, 'README.md');
 
 function assertValidSvg(fileName, svg) {
   if (!svg.startsWith('<?xml') || !svg.includes('<svg ') || !svg.trimEnd().endsWith('</svg>')) {
@@ -39,14 +38,9 @@ function assertValidSvg(fileName, svg) {
   }
 }
 
-function pictureTag(cardName, alt, width) {
-  return [
-    `<picture>`,
-    `  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${cardName}-dark.svg" />`,
-    `  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/${cardName}-light.svg" />`,
-    `  <img src="./profile/cards/${cardName}-dark.svg" alt="${escapeXml(alt)}" width="${width}" />`,
-    `</picture>`,
-  ].join('\n');
+function pictureTag(cardSubdir, cardName, alt, width) {
+  const base = cardSubdir ? `./profile/cards/${cardSubdir}` : `./profile/cards`;
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="${base}/${cardName}-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="${base}/${cardName}-light.svg" /><img src="${base}/${cardName}-dark.svg" alt="${escapeXml(alt)}" width="${width}" /></picture>`;
 }
 
 function chunk(arr, size) {
@@ -57,97 +51,92 @@ function chunk(arr, size) {
   return rows;
 }
 
-function buildReadme(config) {
+function resolveLocalizedConfig(rawConfig, locale) {
+  if (locale === 'tr' && rawConfig.tr) {
+    return { ...rawConfig, ...rawConfig.tr };
+  }
+  return rawConfig;
+}
+
+function buildReadme(config, locale) {
+  const cardSubdir = locale === 'tr' ? 'tr' : '';
+  const enColor = locale === 'en' ? '7C3AED' : '2D1E45';
+  const trColor = locale === 'tr' ? '7C3AED' : '2D1E45';
+
   const projectRows = chunk(
     config.projects.map(
       (p, idx) =>
-        `<a href="${p.url}">\n${pictureTag(`project-${idx + 1}`, `${p.name} — ${p.description}`, '49%')}\n</a>`,
+        `<a href="${p.url}">${pictureTag(cardSubdir, `project-${idx + 1}`, `${p.name} — ${p.description}`, '49%')}</a>`,
     ),
     2,
   )
-    .map((pair) => `<p>\n${pair.join('\n')}\n</p>`)
+    .map((pair) => `<p>\n${pair.join('')}\n</p>`)
     .join('\n\n');
 
   const linkRows = chunk(
     config.links.map(
-      (l, idx) => `<a href="${l.url}">\n${pictureTag(`link-${idx + 1}`, `${l.label} (${l.handle})`, '23%')}\n</a>`,
+      (l, idx) => `<a href="${l.url}">${pictureTag(cardSubdir, `link-${idx + 1}`, `${l.label} (${l.handle})`, '23%')}</a>`,
     ),
     4,
   )
-    .map((row) => `<p>\n${row.join('\n')}\n</p>`)
+    .map((row) => `<p>\n${row.join('')}\n</p>`)
     .join('\n\n');
 
   return `<div align="center">
 
 <p align="right">
-  <a href="https://github.com/Muh5895">
-    <img src="https://img.shields.io/badge/EN-7C3AED?style=flat-square" alt="English" />
-  </a>
-  <a href="https://github.com/Muh5895/muh5895/blob/main/README.tr.md">
-    <img src="https://img.shields.io/badge/TR-2D1E45?style=flat-square" alt="Türkçe" />
-  </a>
+  <a href="https://github.com/Muh5895"><img src="https://img.shields.io/badge/EN-${enColor}?style=flat-square" alt="English" /></a><a href="https://github.com/Muh5895/muh5895/blob/main/README.tr.md"><img src="https://img.shields.io/badge/TR-${trColor}?style=flat-square" alt="Türkçe" /></a>
 </p>
 
-${pictureTag('header', `${config.headerName} — ${config.role}`, '100%')}
+${pictureTag(cardSubdir, 'header', `${config.headerName} — ${config.role}`, '100%')}
 
 <br />
 
-${pictureTag('about', 'About — git log', '100%')}
+${pictureTag(cardSubdir, 'about', 'About — git log', '100%')}
 
 <br />
 
-${pictureTag('stack', 'Tech Stack', '100%')}
+${pictureTag(cardSubdir, 'stack', 'Tech Stack', '100%')}
 
 <br />
 
 <p>
-${pictureTag('stats', 'GitHub Stats', '49%')}
-${pictureTag('languages', 'Top Languages', '49%')}
+${pictureTag(cardSubdir, 'stats', 'GitHub Stats', '49%')}${pictureTag(cardSubdir, 'languages', 'Top Languages', '49%')}
 </p>
 
-${pictureTag('streak', 'Contribution Streak', '100%')}
+${pictureTag(cardSubdir, 'streak', 'Contribution Streak', '100%')}
 
 <br />
 
-${pictureTag('ecosystem', 'Multi-Platform Ecosystem Architecture', '100%')}
+${pictureTag(cardSubdir, 'ecosystem', 'Ecosystem Architecture', '100%')}
 
 <br />
 
-${pictureTag('projects-heading', 'Featured Projects', '100%')}
+${pictureTag(cardSubdir, 'projects-heading', 'Featured Projects', '100%')}
 
 ${projectRows}
 
 ${linkRows}
 
-${pictureTag('footer', 'git push origin main — Everything up-to-date', '100%')}
+${pictureTag(cardSubdir, 'footer', 'git push origin main', '100%')}
 
 </div>
 `;
 }
 
-async function main() {
-  const config = JSON.parse(await fs.readFile(configPath, 'utf8'));
-
-  let data;
-  try {
-    const raw = await fs.readFile(dataPath, 'utf8');
-    data = { ...JSON.parse(raw), isSample: false };
-  } catch {
-    data = buildSampleData(config.username);
-  }
-
-  const avatarPath = path.resolve(rootDir, config.avatar || 'profile/avatar.jpg');
-  const portraitGrid = await avatarToGrid(avatarPath, 40);
-
-  await fs.mkdir(cardsDir, { recursive: true });
-
-  // Remove stale card files so renamed/removed cards don't linger.
-  const existing = await fs.readdir(cardsDir);
+async function cleanSvgFiles(dir) {
+  await fs.mkdir(dir, { recursive: true });
+  const existing = await fs.readdir(dir);
   await Promise.all(
     existing
       .filter((f) => f.endsWith('.svg'))
-      .map((f) => fs.unlink(path.join(cardsDir, f))),
+      .map((f) => fs.unlink(path.join(dir, f))),
   );
+}
+
+async function renderLocale({ rawConfig, data, portraitGrid, locale, outDir, readmeFile }) {
+  const config = resolveLocalizedConfig(rawConfig, locale);
+  await cleanSvgFiles(outDir);
 
   const written = [];
   for (const mode of ['light', 'dark']) {
@@ -160,45 +149,45 @@ async function main() {
           config.username,
           config.role,
           config.location,
-          'Contribution-square profile • auto-updated daily via GitHub Actions Less More @',
+          'Contribution-square profile • auto-updated daily via GitHub Actions Less More @ Katkı kareleriyle profil • GitHub Actions ile her gün güncellenir Az Çok',
         ],
-        build: (fontCss) => renderHeaderCard(config, portraitGrid, pal, fontCss),
+        build: (fontCss) => renderHeaderCard(config, portraitGrid, pal, fontCss, locale),
       },
       {
         text: [
-          'ABOUT // git log --graph --oneline HEAD -> mainabcdef0123456789',
+          'ABOUT HAKKIMDA // git log --graph --oneline HEAD -> mainabcdef0123456789',
           ...config.about.flatMap((a) => [a.message, a.date]),
         ],
-        build: (fontCss) => renderAboutCard(config, pal, fontCss),
+        build: (fontCss) => renderAboutCard(config, pal, fontCss, locale),
       },
       {
-        text: ['STACK // tools & technologies', ...config.stack.map((s) => s.name)],
-        build: (fontCss) => renderStackCard(config, pal, fontCss),
+        text: ['STACK TEKNOLOJİ YIĞINI // tools & technologies araç ve teknoloji', ...config.stack.map((s) => s.name)],
+        build: (fontCss) => renderStackCard(config, pal, fontCss, locale),
       },
       {
-        text: ['STATS // github activity Commits PRs Issues Stars Repos Sample data,'],
-        build: (fontCss) => renderStatsCard(config, data, pal, fontCss),
+        text: ['STATS İSTATİSTİKLER // github activity aktivitesi Commits PRs Issues Stars Repos Commit Sorun Yıldız Repo Sample data Örnek veri,'],
+        build: (fontCss) => renderStatsCard(config, data, pal, fontCss, locale),
       },
       {
-        text: ['LANGUAGES // 100 squares (1% each) Other Sample data%', ...data.languages.map((l) => l.name)],
-        build: (fontCss) => renderLanguagesCard(config, data, pal, fontCss),
+        text: ['LANGUAGES DİLLER // 100 squares (1% each) kare (her biri %1) Other Diğer Sample data Örnek veri%', ...data.languages.map((l) => l.name)],
+        build: (fontCss) => renderLanguagesCard(config, data, pal, fontCss, locale),
       },
       {
         text: [
-          'STREAK // 52-week contribution graph TOTAL CONTRIBUTIONS CURRENT STREAK LONGEST STREAK days Longest streak highlighted day by day Less More Sample data No active streak Past 12 months Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec –,',
+          'STREAK SERİ // 52-week contribution graph 52 haftalık katkı grafiği TOTAL CONTRIBUTIONS TOPLAM KATKI CURRENT STREAK MEVCUT SERİ LONGEST STREAK EN UZUN SERİ days day gün Longest streak highlighted day by day En uzun seri günleri Less More Az Çok Sample data Örnek veri No active streak Aktif seri yok Past 12 months Son 12 ay Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara –,',
         ],
-        build: (fontCss) => renderStreakCard(config, data, pal, fontCss),
+        build: (fontCss) => renderStreakCard(config, data, pal, fontCss, locale),
       },
       {
         text: [
-          'ECOSYSTEM // multi-platform architecture (Web • Android • Windows Desktop)',
+          'ECOSYSTEM EKOSİSTEM // multi-platform architecture çoklu platform mimarisi (Web • Android • Windows Desktop Masaüstü)',
           ...(config.ecosystem || []).flatMap((e) => [e.platform, e.products, e.stack]),
         ],
-        build: (fontCss) => renderEcosystemCard(config, pal, fontCss),
+        build: (fontCss) => renderEcosystemCard(config, pal, fontCss, locale),
       },
       {
-        text: ['PROJECTS // featured builds'],
-        build: (fontCss) => renderProjectsHeadingCard(pal, fontCss),
+        text: ['PROJECTS PROJELER // featured builds öne çıkan çalışmalar'],
+        build: (fontCss) => renderProjectsHeadingCard(pal, fontCss, locale),
       },
       ...config.projects.map((project, idx) => ({
         text: [project.name, project.description, project.language, ...(project.tags || []), '…'],
@@ -210,10 +199,10 @@ async function main() {
       })),
       {
         text: [
-          '$ git push origin main Everything up-to-date rendered with Node.js SVG cards profile/config.json @•',
+          '$ git push origin main Everything up-to-date Her şey güncel rendered with Node.js SVG cards Node.js SVG kartları ile üretildi profile/config.json @•',
           config.username,
         ],
-        build: (fontCss) => renderFooterCard(config, pal, fontCss),
+        build: (fontCss) => renderFooterCard(config, pal, fontCss, locale),
       },
     ];
 
@@ -221,14 +210,51 @@ async function main() {
       const fontCss = await buildEmbeddedFontCss(spec.text);
       const { name, svg } = spec.build(fontCss);
       const fileName = `${name}-${mode}.svg`;
-      assertValidSvg(fileName, svg);
-      await fs.writeFile(path.join(cardsDir, fileName), svg, 'utf8');
+      assertValidSvg(`${locale}/${fileName}`, svg);
+      await fs.writeFile(path.join(outDir, fileName), svg, 'utf8');
       written.push(fileName);
     }
   }
 
-  await fs.writeFile(readmePath, buildReadme(config), 'utf8');
-  console.log(`Rendered ${written.length} SVG cards (${data.isSample ? 'sample data' : 'live GitHub data'}) and updated README.md.`);
+  await fs.writeFile(readmeFile, buildReadme(config, locale), 'utf8');
+  return written.length;
+}
+
+async function main() {
+  const rawConfig = JSON.parse(await fs.readFile(configPath, 'utf8'));
+
+  let data;
+  try {
+    const raw = await fs.readFile(dataPath, 'utf8');
+    data = { ...JSON.parse(raw), isSample: false };
+  } catch {
+    data = buildSampleData(rawConfig.username);
+  }
+
+  const avatarPath = path.resolve(rootDir, rawConfig.avatar || 'profile/avatar.jpg');
+  const portraitGrid = await avatarToGrid(avatarPath, 40);
+
+  const enCount = await renderLocale({
+    rawConfig,
+    data,
+    portraitGrid,
+    locale: 'en',
+    outDir: cardsDir,
+    readmeFile: path.join(rootDir, 'README.md'),
+  });
+
+  const trCount = await renderLocale({
+    rawConfig,
+    data,
+    portraitGrid,
+    locale: 'tr',
+    outDir: path.join(cardsDir, 'tr'),
+    readmeFile: path.join(rootDir, 'README.tr.md'),
+  });
+
+  console.log(
+    `Rendered ${enCount} EN + ${trCount} TR SVG cards (${data.isSample ? 'sample data' : 'live GitHub data'}) and updated README.md & README.tr.md.`,
+  );
 }
 
 main().catch((err) => {

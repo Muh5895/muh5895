@@ -15,7 +15,7 @@
       "date": "this week"
     },
     {
-      "message": "ship(funapi): keyless developer endpoints, Nexy AI & FunBot",
+      "message": "ship(funapi): FunAPI keyless endpoints, Nexy AI & FunBOT",
       "date": "last month"
     },
     {
@@ -26,7 +26,7 @@
   "ecosystem": [
     {
       "platform": "Web Apps",
-      "products": "FunID, QuakeSafe, FunApi, Fun Teknoloji Website",
+      "products": "FunID, QuakeSafe, FunAPI, Fun Teknoloji Website",
       "stack": "React 19 • Next.js • TanStack • Tailwind CSS • Framer Motion • Vite"
     },
     {
@@ -41,7 +41,7 @@
     },
     {
       "platform": "Backend & Cloud",
-      "products": "FunID Services, FunApi, FunBot",
+      "products": "FunID Services, FunAPI, FunBOT",
       "stack": "Node.js • Express • Better Auth • Supabase • PostgreSQL • Discord.js"
     }
   ],
@@ -85,14 +85,14 @@
       "tags": ["React", "Kotlin", "Vite"]
     },
     {
-      "name": "FunApi",
+      "name": "FunAPI",
       "url": "https://api.funteknoloji.com",
       "description": "High-speed, API-keyless developer service for network, security, and utility endpoints.",
       "language": "TypeScript",
       "tags": ["Express", "React 19", "REST"]
     },
     {
-      "name": "Nexy Assistant",
+      "name": "Nexy",
       "url": "https://funteknoloji.com/nexy",
       "description": "AI-powered smart business assistant streamlining daily workflows and team productivity.",
       "language": "TypeScript",
@@ -106,7 +106,7 @@
       "tags": ["HTML5", "CSS3", "Supabase"]
     },
     {
-      "name": "FunBot & Community",
+      "name": "FunBOT",
       "url": "https://discord.com/invite/f8K8FuZRTX",
       "description": "Automated Discord community bot and management dashboard powering ecosystem support.",
       "language": "TypeScript",
@@ -124,7 +124,7 @@
       "label": "Fun Teknoloji",
       "handle": "funteknoloji.com",
       "url": "https://funteknoloji.com",
-      "icon": "rocket"
+      "icon": "funteknoloji"
     },
     {
       "label": "GitHub",
@@ -162,5 +162,143 @@
       "url": "mailto:muhammed@funteknoloji.com",
       "icon": "email"
     }
-  ]
+  ],
+  "tr": {
+    "role": "Kurucu & CEO @ Fun Teknoloji • Web, Android ve Windows Masaüstü",
+    "location": "Türkiye",
+    "about": [
+      {
+        "message": "feat(funid): Web, Android ve Windows PC için birleşik hesap platformu",
+        "date": "bugün"
+      },
+      {
+        "message": "feat(quakesafe): ücretsiz afet güvenliği ve anlık Kandilli deprem takibi",
+        "date": "bu hafta"
+      },
+      {
+        "message": "ship(funapi): API anahtarsız FunAPI uç noktaları, Nexy AI ve FunBOT",
+        "date": "geçen ay"
+      },
+      {
+        "message": "init(funteknoloji): Fun Teknoloji kuruldu (2025) & GitHub yolculuğu",
+        "date": "2024"
+      }
+    ],
+    "ecosystem": [
+      {
+        "platform": "Web Uygulamaları",
+        "products": "FunID, QuakeSafe, FunAPI, Fun Teknoloji Web",
+        "stack": "React 19 • Next.js • TanStack • Tailwind CSS • Framer Motion • Vite"
+      },
+      {
+        "platform": "Android Mobil",
+        "products": "FunID Mobil, QuakeSafe Mobil",
+        "stack": "Kotlin • Jetpack Compose • Kotlin Serialization • Material 3"
+      },
+      {
+        "platform": "Windows Masaüstü",
+        "products": "FunID PC",
+        "stack": "Kotlin • Compose Desktop • Material 3 • OkHttp • JNA"
+      },
+      {
+        "platform": "Backend & Bulut",
+        "products": "FunID Servisleri, FunAPI, FunBOT",
+        "stack": "Node.js • Express • Better Auth • Supabase • PostgreSQL • Discord.js"
+      }
+    ],
+    "projects": [
+      {
+        "name": "FunID",
+        "url": "https://account.funteknoloji.com",
+        "description": "Web, Android ve Windows Masaüstü için merkezi kimlik ve hesap yönetim platformu.",
+        "language": "Kotlin",
+        "tags": ["React 19", "Compose", "Supabase"]
+      },
+      {
+        "name": "QuakeSafe",
+        "url": "https://quakesafe.funteknoloji.com",
+        "description": "Canlı Kandilli deprem takibi ve aile koordinasyonu sunan ücretsiz afet platformu.",
+        "language": "TypeScript",
+        "tags": ["React", "Kotlin", "Vite"]
+      },
+      {
+        "name": "FunAPI",
+        "url": "https://api.funteknoloji.com",
+        "description": "API anahtarı gerektirmeyen hızlı ağ, güvenlik ve yardımcı geliştirici servisi.",
+        "language": "TypeScript",
+        "tags": ["Express", "React 19", "REST"]
+      },
+      {
+        "name": "Nexy",
+        "url": "https://funteknoloji.com/nexy",
+        "description": "Günlük iş akışlarını hızlandıran yapay zeka destekli akıllı iş asistanı.",
+        "language": "TypeScript",
+        "tags": ["AI", "İş Akışı", "Web"]
+      },
+      {
+        "name": "Fun Teknoloji Web Sitesi",
+        "url": "https://funteknoloji.com",
+        "description": "Fun Teknoloji ürünlerini, dokümantasyon merkezini ve tasarım dilini tanıtan site.",
+        "language": "HTML5",
+        "tags": ["HTML5", "CSS3", "Supabase"]
+      },
+      {
+        "name": "FunBOT",
+        "url": "https://discord.com/invite/f8K8FuZRTX",
+        "description": "Topluluk desteğini ve ekosistem güncellemelerini yöneten Discord botu ve paneli.",
+        "language": "TypeScript",
+        "tags": ["Discord.js", "Express", "React"]
+      }
+    ],
+    "links": [
+      {
+        "label": "Portföy",
+        "handle": "muhammederbay.funteknoloji.com",
+        "url": "https://muhammederbay.funteknoloji.com/",
+        "icon": "website"
+      },
+      {
+        "label": "Fun Teknoloji",
+        "handle": "funteknoloji.com",
+        "url": "https://funteknoloji.com",
+        "icon": "funteknoloji"
+      },
+      {
+        "label": "GitHub",
+        "handle": "@Muh5895",
+        "url": "https://github.com/Muh5895",
+        "icon": "github"
+      },
+      {
+        "label": "LinkedIn",
+        "handle": "in/muh-erbay",
+        "url": "https://www.linkedin.com/in/muh-erbay",
+        "icon": "linkedin"
+      },
+      {
+        "label": "X",
+        "handle": "@Muh5895",
+        "url": "https://x.com/Muh5895",
+        "icon": "x"
+      },
+      {
+        "label": "Discord",
+        "handle": "Fun Topluluğu",
+        "url": "https://discord.com/invite/f8K8FuZRTX",
+        "icon": "discord"
+      },
+      {
+        "label": "Instagram",
+        "handle": "@funteknoloji",
+        "url": "https://www.instagram.com/funteknoloji",
+        "icon": "instagram"
+      },
+      {
+        "label": "E-posta",
+        "handle": "muhammed@funteknoloji.com",
+        "url": "mailto:muhammed@funteknoloji.com",
+        "icon": "email"
+      }
+    ]
+  }
 }

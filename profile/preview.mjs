@@ -67,6 +67,12 @@ function renderHtml(config) {
       border-color: #7c3aed;
       color: #ffffff;
     }
+    .sep {
+      width: 1px;
+      height: 24px;
+      background: rgba(128,128,128,0.3);
+      margin: 0 4px;
+    }
     .readme-wrap {
       max-width: 896px;
       margin: 28px auto 64px;
@@ -94,6 +100,9 @@ function renderHtml(config) {
   <div class="topbar">
     <strong>GitHub Profile README Preview (896px width)</strong>
     <div class="controls">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-tr" onclick="setLang('tr')">TR</button>
+      <span class="sep"></span>
       <button id="btn-dark" class="active" onclick="setMode('dark')">Dark Mode</button>
       <button id="btn-light" onclick="setMode('light')">Light Mode</button>
     </div>
@@ -103,11 +112,15 @@ function renderHtml(config) {
     const PROJECT_ROWS = ${JSON.stringify(projectRows)};
     const LINK_ROWS = ${JSON.stringify(linkRows)};
     let mode = 'dark';
+    let lang = 'en';
     function card(name, alt) {
-      return '<img src="/profile/cards/' + name + '-' + mode + '.svg?t=' + Date.now() + '" alt="' + alt + '" />';
+      const prefix = lang === 'tr' ? '/profile/cards/tr/' : '/profile/cards/';
+      return '<img src="' + prefix + name + '-' + mode + '.svg?t=' + Date.now() + '" alt="' + alt + '" />';
     }
     function render() {
       document.body.className = mode;
+      document.getElementById('btn-en').className = lang === 'en' ? 'active' : '';
+      document.getElementById('btn-tr').className = lang === 'tr' ? 'active' : '';
       document.getElementById('btn-dark').className = mode === 'dark' ? 'active' : '';
       document.getElementById('btn-light').className = mode === 'light' ? 'active' : '';
       const projectsHtml = PROJECT_ROWS.map((pair) =>
@@ -141,6 +154,10 @@ function renderHtml(config) {
       mode = next;
       render();
     }
+    function setLang(next) {
+      lang = next;
+      render();
+    }
     render();
   </script>
 </body>
@@ -157,8 +174,9 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (urlPath.startsWith('/profile/cards/') && urlPath.endsWith('.svg')) {
-    const safeName = path.basename(urlPath);
-    const filePath = path.join(rootDir, 'profile', 'cards', safeName);
+    const rel = urlPath.replace('/profile/cards/', '');
+    const safeParts = rel.split('/').filter((p) => p && p !== '..' && p !== '.');
+    const filePath = path.join(rootDir, 'profile', 'cards', ...safeParts);
     try {
       const svg = await fs.readFile(filePath, 'utf8');
       res.writeHead(200, { 'Content-Type': 'image/svg+xml; charset=utf-8', 'Cache-Control': 'no-store' });

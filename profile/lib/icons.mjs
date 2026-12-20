@@ -61,6 +61,15 @@ const LINE_ICONS = {
     <path d="M7.5 9.5 L10.5 12 L7.5 14.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
     <line x1="12.5" y1="14.5" x2="16.5" y2="14.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
   `,
+  funteknoloji: `
+    <polygon points="12,9.2 14.4,10.6 14.4,13.4 12,14.8 9.6,13.4 9.6,10.6" fill="currentColor" />
+    <path d="M12 7.2 L16.2 9.6 L16.2 14.4 L12 16.8 L7.8 14.4 L7.8 9.6 Z" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-dasharray="16 2.8 6 2.8" />
+    <path d="M7.6 7.0 L12 4.5 L16.4 7.0 M18.4 9.2 L18.4 14.8 L13.4 17.7 M10.6 17.7 L5.6 14.8 L5.6 9.2" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M10.7 2.8 L3.6 6.9 L3.6 12.8 M14.2 3.3 L20.4 6.9 L20.4 15.6 M4.9 17.8 L12 21.8 L18.1 18.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="12" cy="2.3" r="1.25" fill="none" stroke="currentColor" stroke-width="1.35" />
+    <circle cx="3.6" cy="16.9" r="1.25" fill="none" stroke="currentColor" stroke-width="1.35" />
+    <circle cx="20.4" cy="16.9" r="1.25" fill="none" stroke="currentColor" stroke-width="1.35" />
+  `,
 };
 
 export function renderIconSvg(iconName, { x = 0, y = 0, size = 24, color = '#FFFFFF' } = {}) {
