@@ -105,12 +105,12 @@
     
     <line x1="40" y1="264" x2="590" y2="264" stroke="#DCCCEE" stroke-width="1.5" />
     
-        <rect class="drop" style="--d:0.180s" x="78" y="246" width="42" height="14" rx="3.5" fill="#CFB3F2" /><rect class="drop" style="--d:0.235s" x="78" y="228" width="42" height="14" rx="3.5" fill="#CFB3F2" /><rect class="drop" style="--d:0.290s" x="78" y="210" width="42" height="14" rx="3.5" fill="#CFB3F2" /><rect class="drop" style="--d:0.345s" x="78" y="192" width="42" height="14" rx="3.5" fill="#9863DF" /><rect class="drop" style="--d:0.400s" x="78" y="174" width="42" height="14" rx="3.5" fill="#9863DF" />
-        <text class="fade" style="--d:0.525s" x="99" y="162" font-size="16" font-weight="700" text-anchor="middle" fill="#160B26">48</text>
+        <rect class="drop" style="--d:0.180s" x="78" y="246" width="42" height="14" rx="3.5" fill="#CFB3F2" /><rect class="drop" style="--d:0.235s" x="78" y="228" width="42" height="14" rx="3.5" fill="#CFB3F2" /><rect class="drop" style="--d:0.290s" x="78" y="210" width="42" height="14" rx="3.5" fill="#CFB3F2" /><rect class="drop" style="--d:0.345s" x="78" y="192" width="42" height="14" rx="3.5" fill="#9863DF" /><rect class="drop" style="--d:0.400s" x="78" y="174" width="42" height="14" rx="3.5" fill="#9863DF" /><rect class="drop" style="--d:0.455s" x="78" y="156" width="42" height="14" rx="3.5" fill="#6B28C8" />
+        <text class="fade" style="--d:0.580s" x="99" y="144" font-size="16" font-weight="700" text-anchor="middle" fill="#160B26">51</text>
         <text x="99" y="294" font-size="12.5" font-weight="600" text-anchor="middle" fill="#685685">Commit</text>
       
-        <rect class="drop" style="--d:0.300s" x="186" y="246" width="42" height="14" rx="3.5" fill="#CFB3F2" /><rect class="drop" style="--d:0.355s" x="186" y="228" width="42" height="14" rx="3.5" fill="#CFB3F2" /><rect class="drop" style="--d:0.410s" x="186" y="210" width="42" height="14" rx="3.5" fill="#CFB3F2" /><rect class="drop" style="--d:0.465s" x="186" y="192" width="42" height="14" rx="3.5" fill="#9863DF" /><rect class="drop" style="--d:0.520s" x="186" y="174" width="42" height="14" rx="3.5" fill="#9863DF" /><rect class="drop" style="--d:0.575s" x="186" y="156" width="42" height="14" rx="3.5" fill="#6B28C8" />
-        <text class="fade" style="--d:0.700s" x="207" y="144" font-size="16" font-weight="700" text-anchor="middle" fill="#160B26">86</text>
+        <rect class="drop" style="--d:0.300s" x="186" y="246" width="42" height="14" rx="3.5" fill="#EAE1F6" />
+        <text class="fade" style="--d:0.425s" x="207" y="234" font-size="16" font-weight="700" text-anchor="middle" fill="#160B26">0</text>
         <text x="207" y="294" font-size="12.5" font-weight="600" text-anchor="middle" fill="#685685">PR</text>
       
         <rect class="drop" style="--d:0.420s" x="294" y="246" width="42" height="14" rx="3.5" fill="#EAE1F6" />
@@ -121,8 +121,8 @@
         <text class="fade" style="--d:0.665s" x="423" y="234" font-size="16" font-weight="700" text-anchor="middle" fill="#160B26">0</text>
         <text x="423" y="294" font-size="12.5" font-weight="600" text-anchor="middle" fill="#685685">Yıldız</text>
       
-        <rect class="drop" style="--d:0.660s" x="510" y="246" width="42" height="14" rx="3.5" fill="#CFB3F2" /><rect class="drop" style="--d:0.715s" x="510" y="228" width="42" height="14" rx="3.5" fill="#CFB3F2" /><rect class="drop" style="--d:0.770s" x="510" y="210" width="42" height="14" rx="3.5" fill="#CFB3F2" /><rect class="drop" style="--d:0.825s" x="510" y="192" width="42" height="14" rx="3.5" fill="#9863DF" />
-        <text class="fade" style="--d:0.950s" x="531" y="180" font-size="16" font-weight="700" text-anchor="middle" fill="#160B26">16</text>
+        <rect class="drop" style="--d:0.660s" x="510" y="246" width="42" height="14" rx="3.5" fill="#CFB3F2" /><rect class="drop" style="--d:0.715s" x="510" y="228" width="42" height="14" rx="3.5" fill="#CFB3F2" />
+        <text class="fade" style="--d:0.840s" x="531" y="216" font-size="16" font-weight="700" text-anchor="middle" fill="#160B26">2</text>
         <text x="531" y="294" font-size="12.5" font-weight="600" text-anchor="middle" fill="#685685">Repo</text>
       
   
