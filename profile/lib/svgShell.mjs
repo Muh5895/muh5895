@@ -123,8 +123,18 @@ export function wrapSvg({ width, height, title, pal, fontCss, extraCss = '', bod
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
+      }
+      .pop, .fade, .drop, .flip, .litSq {
         opacity: 1 !important;
         transform: none !important;
+      }
+      .randSq {
+        opacity: 0.14 !important;
+      }
+      .sweepSq {
+        opacity: 0 !important;
+      }
+      .branchLine {
         stroke-dashoffset: 0 !important;
       }
     }

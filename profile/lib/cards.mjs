@@ -138,6 +138,7 @@ export function renderHeaderCard(config, portraitGrid, pal, fontCss) {
 
   const extraCss = `
     .randSq {
+      opacity: 0.14;
       animation: randFade 13s ease-in-out var(--d, 0s) infinite both;
     }
     .litSq {
