@@ -105,8 +105,8 @@
     
     <line x1="40" y1="264" x2="590" y2="264" stroke="#2D1E45" stroke-width="1.5" />
     
-        <rect class="drop" style="--d:0.180s" x="78" y="246" width="42" height="14" rx="3.5" fill="#371B58" /><rect class="drop" style="--d:0.235s" x="78" y="228" width="42" height="14" rx="3.5" fill="#371B58" /><rect class="drop" style="--d:0.290s" x="78" y="210" width="42" height="14" rx="3.5" fill="#371B58" /><rect class="drop" style="--d:0.345s" x="78" y="192" width="42" height="14" rx="3.5" fill="#58298E" /><rect class="drop" style="--d:0.400s" x="78" y="174" width="42" height="14" rx="3.5" fill="#58298E" /><rect class="drop" style="--d:0.455s" x="78" y="156" width="42" height="14" rx="3.5" fill="#7C3AED" />
-        <text class="fade" style="--d:0.580s" x="99" y="144" font-size="16" font-weight="700" text-anchor="middle" fill="#F4EEFF">51</text>
+        <rect class="drop" style="--d:0.180s" x="78" y="246" width="42" height="14" rx="3.5" fill="#371B58" /><rect class="drop" style="--d:0.235s" x="78" y="228" width="42" height="14" rx="3.5" fill="#371B58" /><rect class="drop" style="--d:0.290s" x="78" y="210" width="42" height="14" rx="3.5" fill="#371B58" /><rect class="drop" style="--d:0.345s" x="78" y="192" width="42" height="14" rx="3.5" fill="#58298E" /><rect class="drop" style="--d:0.400s" x="78" y="174" width="42" height="14" rx="3.5" fill="#58298E" />
+        <text class="fade" style="--d:0.525s" x="99" y="162" font-size="16" font-weight="700" text-anchor="middle" fill="#F4EEFF">46</text>
         <text x="99" y="294" font-size="12.5" font-weight="600" text-anchor="middle" fill="#A392C2">Commits</text>
       
         <rect class="drop" style="--d:0.300s" x="186" y="246" width="42" height="14" rx="3.5" fill="#1B122B" />
